@@ -60,6 +60,9 @@ h1,h2,h3{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.1
 #hud .mood{font-size:12px;margin-top:3px;letter-spacing:.08em}
 #hud2{position:absolute;right:18px;top:14px;text-align:right;font-size:10px;letter-spacing:.2em;color:var(--mu);pointer-events:none;line-height:1.8}
 #hud2 b{color:var(--fg);font-weight:500}
+#binfo{position:absolute;z-index:3;display:none;padding:8px 12px;font-size:12px;line-height:1.6;background:linear-gradient(90deg,rgba(2,2,3,.92),rgba(2,2,3,.6));border-left:1px solid var(--ac);pointer-events:none;white-space:nowrap}#binfo.on{display:block;animation:fi .2s}
+#stage{transition:transform .45s cubic-bezier(.55,0,.9,.4),opacity .45s,filter .45s}#app.suck #stage{transform:scale(1.7);opacity:0;filter:blur(8px)}
+[data-in]{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(3px)}}
 #cta{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 10px 'Chakra Petch';letter-spacing:.4em;color:var(--mu);pointer-events:none;opacity:.8}
 #foot{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,2.2fr) repeat(5,minmax(0,1fr));align-items:end;padding:10px 24px 14px;gap:0}
 #foot>div{padding:0 18px;position:relative}
@@ -119,7 +122,7 @@ dt{color:var(--ac);margin-top:16px;font-weight:500}dd{color:var(--fg);max-width:
  </aside>
  <section id="core"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
   <div id="hud"><div class="k">BTC / USDT</div><div class="pr" id="cpr">—</div><div class="mood" id="cmood">CONNEXION…</div></div>
-  <div id="hud2">FLUX<br><b id="h_flux">—</b><br>SATOSHI<br><b id="h_sat">SURVEILLÉ</b></div>
+  <div id="hud2">FLUX<br><b id="h_flux">—</b><br>DERNIER BLOC<br><b id="h_blk">—</b><br>SATOSHI<br><b id="h_sat">SURVEILLÉ</b></div><div id="binfo"></div>
   <div id="cta">ENTRER DANS LE NOYAU</div>
  </section>
  <aside class="side" id="right">
@@ -163,69 +166,117 @@ function toast(h){const t=E('div','toast',h);$('#toasts').append(t);setTimeout((
 function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=520;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start();setTimeout(()=>o.stop(),500)}catch(e){}}
 const hueOf=m=>m<0?320+(-m)*28:320-m*170;
 
-/* ================= RENDU : VORTEX + FILAMENTS + VILLE ================= */
+/* ================= RENDU : VORTEX + FILAMENTS + BLOCKCHAIN ================= */
 const fx=$('#fx'),g=fx.getContext('2d'),DPR=Math.min(devicePixelRatio||1,1.5),MOB=()=>innerWidth<=980;
-let SW=0,SH=0,C={x:0,y:0,s:0,h:0},AN=[],CITY=[],NET=[];
-const NP=innerWidth<980?1100:2600,P=[];
-function spawn(p,init){p.r=init?Math.pow(Math.random(),.6)*1.25+.02:.75+Math.random()*.55;p.a=Math.random()*6.283;p.v=.35+Math.random()*.9;p.w=.7+Math.random()*.6;p.j=(Math.random()-.5)*.12;p.k=Math.random()}
+const mk=()=>{const c=document.createElement('canvas');return[c,c.getContext('2d')]},[V,v]=mk(),[B1,b1]=mk(),[B2,b2]=mk();
+let SW=0,SH=0,C={x:0,y:0,s:0,h:0},AN=[],NET=[],EV=[],RIP=[],RAIN=[],mx=0,my=0,tmx=0,tmy=0,T0=0,coreFlash=0,BOX=[];
+const NP=innerWidth<980?1300:3000,ND=innerWidth<980?500:1300,P=[],D=[];
+function spawn(p,init){p.r=init?Math.pow(Math.random(),.55)*1.15+.03:.8+Math.random()*.4;p.a=Math.random()*6.283;p.v=.35+Math.random()*.9;p.w=.7+Math.random()*.6;p.j=(Math.random()-.5)*.1;if(init){p.sx=Math.random();p.sy=Math.random()}}
 for(let i=0;i<NP;i++){const p={};spawn(p,1);P.push(p)}
-for(let i=0;i<60;i++)NET.push({r:1.05+Math.random()*.55,a:Math.random()*6.283,h:(Math.random()-.5)*.5,s:(Math.random()-.5)*.08});
-function buildCity(){CITY.length=0;let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
- for(let i=0;i<110;i++){const x=(R()*2-1)*1.25,z=R()*1.4,cen=1-Math.min(1,Math.abs(x)*.8),h=.08+Math.pow(R(),2.2)*(.55+cen*.9),w=.03+R()*.05,d=.03+R()*.04;
-  const n=Math.floor(14+h*60);for(let k=0;k<n;k++){const e=R(),f=Math.floor(R()*4);let px_=x+(f%2?w:0),pz=z+(f>1?d:0),py=R()*h;if(e<.25){px_=x+R()*w;pz=z+R()*d;py=h}else if(e<.45){px_=x+R()*w;py=Math.floor(R()*8)/8*h}
-   CITY.push([px_,py,pz,R()])}}}
-function anchors(){const s=$('#stage').getBoundingClientRect();AN=MOB()?[]:[...document.querySelectorAll('.blk .node')].map(n=>{const r=n.getBoundingClientRect(),b=n.parentElement;return{x:r.left+r.width/2-s.left,y:r.top+r.height/2-s.top,L:b.parentElement.id==='left',k:b.dataset.k,ph:Math.random()*6}})}
-function resize(){const s=$('#stage').getBoundingClientRect();SW=s.width;SH=s.height;fx.width=SW*DPR;fx.height=SH*DPR;g.setTransform(DPR,0,0,DPR,0,0);const c=$('#core').getBoundingClientRect();C={x:c.left-s.left,y:c.top-s.top,s:c.width,h:c.height};buildCity();anchors()}
+for(let i=0;i<ND;i++)D.push({r:.35+Math.random()*.8,a:Math.random()*6.283,w:.2+Math.random()*.5,y:(Math.random()-.5)*.07,b:Math.random(),sx:Math.random(),sy:Math.random()});
+for(let i=0;i<55;i++)NET.push({r:1.02+Math.random()*.35,a:Math.random()*6.283,h:(Math.random()-.5)*.45,s:(Math.random()-.5)*.08});
+/* --- blockchain : chaque immeuble = un vrai bloc Bitcoin --- */
+let BLD=[],tipH=0,chainOK=null;
+const SLOTS=[];for(let r=0;r<4;r++)for(let c=-3;c<=3;c++)SLOTS.push([c*.3+(r%2?.15:0),.04+r*.34,Math.abs(c+(r%2?.5:0))+r*2.2]);SLOTS.sort((a,b)=>a[2]-b[2]);
+function mkB(b,i){const sl=SLOTS[i],w=.07+Math.min(1,b.size/2.3e6)*.1,h=.14+Math.min(1,b.tx_count/7000)*.8,d=.08,x0=sl[0]-w/2,z0=sl[1];let seed=(b.height%2147483646)+1;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,pts=[],fl=Math.max(3,Math.round(h*16));
+ for(let k=0,n=Math.floor(70+h*170);k<n;k++){const e=R();let x,y,z;
+  if(e<.28){const c=Math.floor(R()*4);x=x0+(c%2?w:0);z=z0+(c>1?d:0);y=R()*h}
+  else if(e<.42){x=x0+R()*w;z=z0+(R()<.5?0:d);y=h}
+  else if(e<.78){x=x0+R()*w;z=z0;y=Math.floor(R()*fl)/fl*h}
+  else{x=x0+w;z=z0+R()*d;y=Math.floor(R()*fl)/fl*h}
+  pts.push([x,y,z,R()])}
+ return{b,pts,x:sl[0],z:z0,w,h,d,x0,born:-1e9,f:0}}
+function fakeChain(){const now=Date.now()/1000;BLD=Array.from({length:28},(_,i)=>mkB({height:927400-i,tx_count:1800+((i*7919)%4200),size:1.1e6+((i*104729)%1.1e6),timestamp:now-600*(i+1)},i))}
+async function chainLoad(){try{const a=await fetch('https://mempool.space/api/v1/blocks').then(r=>r.json()),b=await fetch('https://mempool.space/api/v1/blocks/'+(a[a.length-1].height-1)).then(r=>r.json()),all=[...a,...b].slice(0,28);
+ const isNew=tipH&&all[0].height>tipH;tipH=all[0].height;BLD=all.map((x,i)=>mkB(x,i));chainOK=true;
+ if(isNew){BLD[0].born=performance.now();toast(`Nouveau bloc #${fmt(tipH,0)} miné · ${fmt(all[0].tx_count,0)} transactions`);RIP.push({age:0,big:1.6});pulse=1;coreFlash=1.5}}
+ catch(e){if(!BLD.length){chainOK=false;fakeChain()}}}
+async function tipPoll(){try{const h=+await fetch('https://mempool.space/api/blocks/tip/height').then(r=>r.text());if(h>tipH)chainLoad()}catch(e){}}
+function rain(){if(RAIN.length>170||!BLD.length||MOB())return;RAIN.push({i:Math.floor(Math.pow(Math.random(),2)*Math.min(10,BLD.length)),t:0,v:.55+Math.random()*.5,o:(Math.random()-.5)})}
+/* --- événements qui voyagent sur les fils --- */
+const lastF={};function fire(k,big){const n=performance.now();if(lastF[k+big]&&n-lastF[k+big]<300)return;lastF[k+big]=n;if(!AN.some(a=>a.k===k))return;EV.push({k,s:Math.floor(Math.random()*6),t:0,v:.45+Math.random()*.25,big})}
+function anchors(){const s=$('#stage').getBoundingClientRect();AN=MOB()?[]:[...document.querySelectorAll('.blk .node')].filter(n=>n.offsetParent).map(n=>{const r=n.getBoundingClientRect(),b=n.parentElement;return{x:r.left+r.width/2-s.left,y:r.top+r.height/2-s.top,L:b.parentElement.id==='left',k:b.dataset.k,ph:Math.random()*6,S:[]}})}
+function resize(){const s=$('#stage').getBoundingClientRect();SW=s.width;SH=s.height;for(const c of[fx,V]){c.width=SW*DPR;c.height=SH*DPR}g.setTransform(DPR,0,0,DPR,0,0);v.setTransform(DPR,0,0,DPR,0,0);
+ B1.width=Math.ceil(SW/4);B1.height=Math.ceil(SH/4);B2.width=Math.ceil(SW/11);B2.height=Math.ceil(SH/11);
+ const c=$('#core').getBoundingClientRect();C={x:c.left-s.left,y:c.top-s.top,s:c.width,h:c.height};$('#stage').style.transformOrigin=`${C.x+C.s/2}px ${C.y+C.h*.62}px`;anchors()}
 addEventListener('resize',resize);setInterval(anchors,1500);
-document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.blk');hover=b?b.dataset.k:(e.target.closest&&e.target.closest('#core')?'core':null)});
-const bz=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
+addEventListener('mousemove',e=>{const s=$('#stage').getBoundingClientRect(),cx=s.left+C.x+C.s/2,cy=s.top+C.y+C.h/2;tmx=Math.max(-1,Math.min(1,(e.clientX-cx)/(C.s*.8||1)));tmy=Math.max(-1,Math.min(1,(e.clientY-cy)/(C.h*.8||1)))});
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.blk');hover=b?b.dataset.k:null});
+const bz=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d},ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 let tm=0;
-function frame(t){requestAnimationFrame(frame);if(!SW)return;const dt=Math.min((t-tm)/1000||.016,.05);tm=t;
- const tgt=ch.BTC!=null?Math.max(-1,Math.min(1,ch.BTC/8)):0;mood+=(tgt-mood)*.03;const hue=hueOf(mood);
- pulse*=.96;const spd=(.55+Math.abs(mood)*.9)*(1+pulse*1.5);
- const cx=C.x+C.s/2,R=C.s*.36,dY=C.y+C.h*.33,cY=C.y+C.h*.60,tilt=.27,hs=(h,s,l,a)=>`hsla(${h},${s}%,${l}%,${a})`;
- g.clearRect(0,0,SW,SH);
- /* --- ville en nuage de points (noir & blanc) --- */
- const pan=Math.sin(t/14000)*.18,gY=C.y+C.h*.985,fl=1.15;
- for(const q of CITY){const z=q[2],sc=1/(1+z*fl),sx=cx+(q[0]-pan)*C.s*.46*sc,sy=gY-z*C.h*.17-q[1]*C.h*.20*sc;if(sx<C.x||sx>C.x+C.s)continue;
-  const near=Math.abs(q[0]-pan)<.18&&q[1]>.25,a=(.12+.35*sc*sc)*(.6+.4*q[3]);g.fillStyle=near?hs(hue,80,75,a+.15):`rgba(230,233,240,${a*1.25})`;g.fillRect(sx,sy,1.1,1.1)}
- /* --- faisceau vers la ville --- */
- g.globalCompositeOperation='lighter';
- let bm=g.createLinearGradient(0,cY,0,gY-C.h*.05);bm.addColorStop(0,hs(hue,80,80,.7));bm.addColorStop(1,hs(hue,80,60,0));g.fillStyle=bm;g.fillRect(cx-1.2,cY,2.4,gY-cY);
- bm=g.createRadialGradient(cx,gY-C.h*.12,0,cx,gY-C.h*.12,C.s*.22);bm.addColorStop(0,hs(hue,90,60,.16));bm.addColorStop(1,hs(hue,90,50,0));g.fillStyle=bm;g.fillRect(C.x,gY-C.h*.34,C.s,C.h*.34);
- /* --- réseau (plexus) autour du disque --- */
- const NQ=NET.map(n=>{n.a+=dt*n.s;const x=cx+Math.cos(n.a)*n.r*R,y=dY+Math.sin(n.a)*n.r*R*tilt+n.h*R;return[x,y]});
- g.lineWidth=.6;for(let i=0;i<NQ.length;i++)for(let j=i+1;j<NQ.length;j++){const dx=NQ[i][0]-NQ[j][0],dy=NQ[i][1]-NQ[j][1],d=dx*dx+dy*dy,m=(R*.32)**2;if(d<m){g.strokeStyle=hs(hue+40,70,72,(1-d/m)*.22);g.beginPath();g.moveTo(NQ[i][0],NQ[i][1]);g.lineTo(NQ[j][0],NQ[j][1]);g.stroke()}}
- for(const q of NQ){g.fillStyle=hs(hue+40,80,80,.6);g.fillRect(q[0]-1,q[1]-1,2,2)}
- /* --- filaments : chaque donnée est reliée au noyau --- */
- for(const a of AN){const side=a.L?1:-1,u=Math.max(0,Math.min(1,(a.y-C.y)/C.h)),ang=a.L?Math.PI+(u-.5)*1.5:-(u-.5)*1.5,tx=cx+Math.cos(ang)*R*1.02,ty=dY+Math.sin(ang)*R*tilt*1.02,dist=Math.abs(tx-a.x);
-  const hot=hover===a.k,cHue=a.k==='coins'?(ch.BTC>=0?150:345):a.k==='liq'?(liqL>liqS?345:150):hue;
-  for(let s=0;s<6;s++){const o=(s-2.5),w1=Math.sin(t/1300+a.ph+s)*14,w2=Math.cos(t/1700+a.ph+s*1.7)*18,
-   p0=[a.x,a.y],p1=[a.x+side*Math.max(dist*.5,C.s*.22),a.y+o*6+w1],p2=[tx-side*Math.max(dist*.25,C.s*.08),ty+o*10+w2],p3=[tx+o*2,ty+o*2];
-   g.beginPath();g.moveTo(...p0);g.bezierCurveTo(...p1,...p2,...p3);
-   g.strokeStyle=hs(cHue+o*16,95,60,hot?.18:.06);g.lineWidth=hot?5:3.5;g.stroke();
-   g.strokeStyle=hs(cHue+o*16,95,64+s*3,hot?.8:.3+(s%2)*.1);g.lineWidth=hot?1.2:.8;g.stroke();
-   if(s%2===0){const k=((t/2600+a.ph+s*.37)%1),X=bz(p0[0],p1[0],p2[0],p3[0],k),Y=bz(p0[1],p1[1],p2[1],p3[1],k);g.fillStyle=hs(cHue,100,85,hot?1:.75);g.beginPath();g.arc(X,Y,hot?2.2:1.5,0,6.283);g.fill();g.fillStyle=hs(cHue,100,70,.15);g.beginPath();g.arc(X,Y,6,0,6.283);g.fill()}}}
- /* --- vortex : particules en spirale qui tombent vers le cœur --- */
- const pos=(r,a)=>{const f=r<.62?Math.pow((.62-r)/.62,1.55):0,rr=Math.max(r,.02);return[cx+Math.cos(a)*rr*R,dY+Math.sin(a)*rr*R*tilt*(1-f*.55)+f*(cY-dY)]};
+function frame(t){requestAnimationFrame(frame);if(!SW)return;if(!T0)T0=t;const dt=Math.min((t-tm)/1000||.016,.05);tm=t;const IN=ease((t-T0-200)/3400);
+ const tgt=ch.BTC!=null?Math.max(-1,Math.min(1,ch.BTC/8)):0;mood+=(tgt-mood)*.03;const m=mood,hue=hueOf(m),nar=Math.max(0,-m),opn=Math.max(0,m-.3)/.7;
+ mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;pulse*=.965;coreFlash*=.95;
+ const spd=(.5+Math.abs(m)*.8+nar*.5)*(1+pulse*1.6),R=C.s*.43*(1+opn*.06-nar*.07),cx=C.x+C.s/2,dY=C.y+C.h*.36,cY=C.y+C.h*.6,tilt=.26+my*.07,rf=.62-nar*.08,ex=1.5+nar*.9,coreX=cx-mx*R*.16,
+  hs=(h,s,l,a)=>`hsla(${h},${s}%,${l}%,${a})`,gY=C.y+C.h*.985;
+ const pos=(r,a)=>{const f=r<rf?Math.pow((rf-r)/rf,ex):0,rr=Math.max(r,.012),sn=Math.sin(a);let y=dY+sn*rr*R*tilt*(1-f*.5)+f*(cY-dY);if(r>.55)y-=opn*(r-.55)*R*.55;return[cx+Math.cos(a)*rr*R-mx*f*R*.16,y,sn]};
+ const L=(sx,sy,x,y)=>IN>=1?[x,y]:[sx*SW*(1-IN)+x*IN,sy*SH*(1-IN)+y*IN];
+ g.clearRect(0,0,SW,SH);v.clearRect(0,0,SW,SH);
+ /* ---------- BLOCKCHAIN-VILLE (noir & blanc, en points) ---------- */
+ const cp=(x,y,z)=>{const sc=1/(1+z*1.05);return[cx+(x+mx*.14*(z-.3))*C.s*.5*sc,gY-z*C.h*.15-y*C.h*.24*sc,sc]};BOX=[];
+ if(BLD.length){g.globalAlpha=IN;
+  v.lineWidth=1;v.strokeStyle=hs(hue,70,65,.25);v.setLineDash([3,5]);v.lineDashOffset=-t/60;v.beginPath();BLD.forEach((q,i)=>{const[X,Y]=cp(q.x,0,q.z+q.d/2);i?v.lineTo(X,Y):v.moveTo(X,Y)});v.stroke();v.setLineDash([]);
+  for(let i=BLD.length-1;i>=0;i--){const q=BLD[i],gr=ease((t-q.born)/2200),top=i===0;q.f*=.94;
+   for(const p of q.pts){const[X,Y,sc]=cp(p[0],p[1]*gr,p[2]);if(X<C.x+4||X>C.x+C.s-4)continue;
+    if(top){v.fillStyle=hs(hue,90,72,.55+.45*p[3]);v.fillRect(X,Y,1.4,1.4)}else{const a=(.1+.42*sc*sc)*(.55+.45*p[3])+(p[1]>=q.h*.99?q.f*.6:0);g.fillStyle=`rgba(232,235,242,${a})`;g.fillRect(X,Y,1.1,1.1)}}
+   const[a1,b1_]=cp(q.x0,q.h*gr,q.z),[a2,b2_]=cp(q.x0+q.w,0,q.z);BOX.push({i,x0:a1,y0:b1_,x1:a2,y1:b2_,z:q.z});
+   if((q.z<.2||top)&&a1>C.x&&a2<C.x+C.s){g.font='9px JetBrains Mono';g.textAlign='center';g.fillStyle=top?`hsl(${hue} 90% 72%)`:'rgba(140,146,156,.8)';g.fillText('#'+q.b.height,(a1+a2)/2,b1_-6)}}
+  g.globalAlpha=1}
+ /* faisceau du cœur vers le dernier bloc */
+ v.globalCompositeOperation='lighter';
+ if(BLD.length){const[X,Y]=cp(BLD[0].x,BLD[0].h,BLD[0].z+.04);const bm=v.createLinearGradient(0,cY,0,Y);bm.addColorStop(0,hs(hue,90,85,.8*IN));bm.addColorStop(1,hs(hue,90,65,.15*IN));v.strokeStyle=bm;v.lineWidth=2;v.beginPath();v.moveTo(coreX,cY);v.lineTo(X,Y);v.stroke()}
+ /* pluie : chaque transaction en attente tombe vers un bloc */
+ for(let i=RAIN.length-1;i>=0;i--){const d=RAIN[i],q=BLD[d.i];d.t+=dt*d.v;if(!q){RAIN.splice(i,1);continue}const[X,Y]=cp(q.x+d.o*q.w,q.h,q.z+.04),k=d.t*d.t,x=coreX+(X-coreX)*d.t,y=cY+(Y-cY)*k;
+  v.strokeStyle=hs(hue,90,80,.75);v.lineWidth=1;v.beginPath();v.moveTo(x,y-7-k*6);v.lineTo(x,y);v.stroke();if(d.t>=1){q.f=1;RAIN.splice(i,1)}}
+ /* ---------- RÉSEAU (plexus) ---------- */
+ const NQ=NET.map(n=>{n.a+=dt*n.s;return L(.5,.5,cx+Math.cos(n.a)*n.r*R,dY+Math.sin(n.a)*n.r*R*tilt+n.h*R)});
+ v.lineWidth=.6;for(let i=0;i<NQ.length;i++)for(let j=i+1;j<NQ.length;j++){const dx=NQ[i][0]-NQ[j][0],dy=NQ[i][1]-NQ[j][1],d=dx*dx+dy*dy,mm=(R*.3)**2;if(d<mm){v.strokeStyle=hs(hue+35,70,70,(1-d/mm)*.2);v.beginPath();v.moveTo(...NQ[i]);v.lineTo(...NQ[j]);v.stroke()}}
+ v.fillStyle=hs(hue+35,80,80,.7);for(const q of NQ)v.fillRect(q[0]-1,q[1]-1,2,2);
+ /* ---------- FILAMENTS + flux de données ---------- */
+ for(const a of AN){const side=a.L?1:-1,u=Math.max(0,Math.min(1,(a.y-C.y)/C.h)),ang=a.L?Math.PI+(u-.5)*1.5:-(u-.5)*1.5,[tx,ty]=pos(1.0,ang),dist=Math.abs(tx-a.x),hot=hover===a.k,
+   cHue=a.k==='coins'?(ch.BTC>=0?150:345):a.k==='liq'?(liqL>liqS?345:150):hue;a.hue=cHue;
+  for(let s=0;s<6;s++){const o=s-2.5,w1=Math.sin(t/1300+a.ph+s)*14,w2=Math.cos(t/1700+a.ph+s*1.7)*18,
+    S=[[a.x,a.y],[a.x+side*Math.max(dist*.5,C.s*.22),a.y+o*6+w1],[tx-side*Math.max(dist*.25,C.s*.08),ty+o*10+w2],[tx+o*2,ty+o*2]];a.S[s]=S;
+   const e=IN;v.beginPath();v.moveTo(...S[0]);v.bezierCurveTo(...S[1],...S[2],...S[3]);
+   v.strokeStyle=hs(cHue+o*16,95,60,(hot?.16:.05)*e);v.lineWidth=hot?5:3.5;v.stroke();
+   v.strokeStyle=hs(cHue+o*16,95,64+s*3,(hot?.8:.26+(s%2)*.1)*e);v.lineWidth=hot?1.2:.75;v.stroke()}
+  const S=a.S[0],k=(t/4200+a.ph)%1;v.fillStyle=hs(cHue,100,85,.5*IN);v.beginPath();v.arc(bz(S[0][0],S[1][0],S[2][0],S[3][0],k),bz(S[0][1],S[1][1],S[2][1],S[3][1],k),1.3,0,6.283);v.fill()}
+ for(let i=EV.length-1;i>=0;i--){const e=EV[i],a=AN.find(x=>x.k===e.k);if(!a||!a.S[e.s]){EV.splice(i,1);continue}e.t+=dt*e.v*(1+e.t*1.5);const S=a.S[e.s],k=Math.min(1,e.t),X=bz(S[0][0],S[1][0],S[2][0],S[3][0],k),Y=bz(S[0][1],S[1][1],S[2][1],S[3][1],k),z=e.big;
+  for(let j=1;j<6;j++){const kk=Math.max(0,k-j*.018);v.fillStyle=hs(a.hue,100,80,.35/j);v.beginPath();v.arc(bz(S[0][0],S[1][0],S[2][0],S[3][0],kk),bz(S[0][1],S[1][1],S[2][1],S[3][1],kk),1.6*z,0,6.283);v.fill()}
+  v.fillStyle='rgba(255,255,255,.95)';v.beginPath();v.arc(X,Y,1.6+z*1.2,0,6.283);v.fill();v.fillStyle=hs(a.hue,100,70,.25);v.beginPath();v.arc(X,Y,5+z*5,0,6.283);v.fill();
+  if(e.t>=1){coreFlash=Math.min(1.6,coreFlash+.22*z);pulse=Math.min(1,pulse+.05*z);if(z>=1.2)RIP.push({age:0,big:z*.5});EV.splice(i,1)}}
+ /* ---------- VORTEX ---------- */
+ v.fillStyle=hs(hue+20,70,75,.4);for(const d of D){d.a+=dt*spd*.12*d.w/(d.r+.3);const[x,y]=pos(d.r,d.a),[X,Y]=L(d.sx,d.sy,x,y+d.y*R);v.globalAlpha=.25+.55*d.b;v.fillRect(X,Y,1,1)}v.globalAlpha=1;
  const B=[];for(let i=0;i<12;i++)B.push(new Path2D());
- for(const p of P){const om=spd*p.w*(.18+.9/(p.r+.12));p.a+=dt*om;p.r-=dt*spd*p.v*(.012+.09*Math.max(0,1.25-p.r)*(p.r<.62?1.8:.6));if(p.r<.03)spawn(p,0);
-  const r=p.r*(1+p.j),[x,y]=pos(r,p.a),[x2,y2]=pos(r+.004,p.a-om*.07),heat=Math.max(0,1-r/1.1),back=Math.sin(p.a)<0&&r>.5,b=Math.min(5,Math.floor(heat*6))+(back?6:0);
-  B[b].moveTo(x2,y2);B[b].lineTo(x,y)}
- for(let i=0;i<12;i++){const h=i%6,back=i>=6;g.strokeStyle=hs(hue-h*4,95,52+h*8,(back?.28:.42)+h*.08);g.lineWidth=.9+h*.18;g.stroke(B[i])}
- /* --- cœur --- */
- let cg=g.createRadialGradient(cx,cY,0,cx,cY,C.s*.2);cg.addColorStop(0,'rgba(255,255,255,.95)');cg.addColorStop(.07,hs(hue,100,80,.7));cg.addColorStop(.35,hs(hue,100,55,.18));cg.addColorStop(1,hs(hue,100,50,0));g.fillStyle=cg;g.beginPath();g.arc(cx,cY,C.s*.2,0,6.283);g.fill();
- cg=g.createLinearGradient(cx-C.s*.3,0,cx+C.s*.3,0);cg.addColorStop(0,hs(hue,90,70,0));cg.addColorStop(.5,hs(hue,90,85,.5+pulse*.4));cg.addColorStop(1,hs(hue,90,70,0));g.fillStyle=cg;g.fillRect(cx-C.s*.3,cY-.7,C.s*.6,1.4);
- g.globalCompositeOperation='source-over';
- /* --- anneaux HUD + graduations --- */
- g.lineWidth=1;for(let k=0;k<3;k++){const rr=R*(1.22+k*.2);g.strokeStyle=hs(hue,70,65,.22-k*.05);g.setLineDash(k===0?[]:k===1?[2,8]:[40,18]);g.lineDashOffset=k?-t/(70+k*30)*(k%2?1:-1):0;g.beginPath();g.ellipse(cx,dY,rr,rr*tilt,0,0,6.283);g.stroke()}
- g.setLineDash([]);const rr=R*1.22;for(let i=0;i<72;i++){const a=i/72*6.283+t/40000,c=Math.cos(a),s=Math.sin(a),L=i%6?4:9;g.strokeStyle=hs(hue,60,70,(s>0?.45:.18));g.beginPath();g.moveTo(cx+c*rr,dY+s*rr*tilt);g.lineTo(cx+c*(rr+L),dY+s*(rr+L)*tilt);g.stroke()}
- /* --- étiquettes dans le noyau (sans cadres) --- */
- if(C.s>420){g.font='10px JetBrains Mono';const lab=(x,y,l,v,al)=>{g.textAlign=al;g.fillStyle='#6f7680';g.fillText(l,x,y);g.font='600 14px JetBrains Mono';g.fillStyle='#e6e8ee';g.fillText(v,x,y+16);g.font='10px JetBrains Mono'};
-  const f=A.indicateurs&&A.indicateurs[0];
-  g.strokeStyle=hs(hue,60,65,.35);g.beginPath();g.moveTo(C.x+22,cY-6);g.lineTo(cx-C.s*.2,cY-6);g.stroke();lab(C.x+22,cY-26,'PEUR & AVIDITÉ',f?f.valeur+' / 100':'—','left');
-  g.beginPath();g.moveTo(C.x+C.s-22,cY-6);g.lineTo(cx+C.s*.2,cY-6);g.stroke();lab(C.x+C.s-22,cY-26,'FUNDING BTC',fund.BTC!=null?sg(fund.BTC,4)+' %':'—','right')}
-}
+ for(const p of P){const om=spd*p.w*(.18+.9/(p.r+.12));p.a+=dt*om;p.r-=dt*spd*p.v*(.012+.09*Math.max(0,1.2-p.r)*(p.r<rf?1.9:.55));if(p.r<.025)spawn(p,0);
+  const r=p.r*(1+p.j),[x,y,sn]=pos(r,p.a),[x2,y2]=pos(r+.006,p.a-om*.09-.02),[X,Y]=L(p.sx,p.sy,x,y),[X2,Y2]=L(p.sx,p.sy,x2,y2),heat=Math.max(0,1-r/1.05),b=Math.min(5,Math.floor(heat*6))+(sn<0?0:6);
+  B[b].moveTo(X2,Y2);B[b].lineTo(X,Y)}
+ const drawB=(from)=>{for(let i=from;i<from+6;i++){const h=i%6;v.strokeStyle=hs(hue-h*4,95,50+h*9,(from?.42:.3)+h*.08);v.lineWidth=.8+h*.22;v.stroke(B[i])}};
+ drawB(0);
+ /* cœur : halo, anneau de photons, arc de lumière */
+ const cf=1+coreFlash*.5,CR=C.s*.2*cf;let cg=v.createRadialGradient(coreX,cY,0,coreX,cY,CR);cg.addColorStop(0,`rgba(255,255,255,${.95*IN})`);cg.addColorStop(.06,hs(hue,100,82,.75*IN));cg.addColorStop(.3,hs(hue,100,58,.2*IN));cg.addColorStop(1,hs(hue,100,50,0));v.fillStyle=cg;v.beginPath();v.arc(coreX,cY,CR,0,6.283);v.fill();
+ const pr=C.s*.042;v.lineWidth=1.4;v.strokeStyle=`rgba(255,255,255,${.75*IN})`;v.beginPath();v.ellipse(coreX,cY,pr,pr*.92,0,0,6.283);v.stroke();
+ v.lineWidth=1;v.strokeStyle=hs(hue,100,75,.35*IN);v.beginPath();v.ellipse(coreX,cY,pr*1.7,pr*1.55,0,0,6.283);v.stroke();
+ v.lineWidth=2.2;v.strokeStyle=hs(hue,100,78,.55*IN);v.beginPath();v.ellipse(coreX,cY-pr*.15,pr*2.6,pr*1.35,0,Math.PI*1.08,Math.PI*1.92);v.stroke();
+ cg=v.createLinearGradient(coreX-C.s*.34,0,coreX+C.s*.34,0);cg.addColorStop(0,hs(hue,90,70,0));cg.addColorStop(.5,hs(hue,90,88,(.5+coreFlash*.3)*IN));cg.addColorStop(1,hs(hue,90,70,0));v.fillStyle=cg;v.fillRect(coreX-C.s*.34,cY-.8,C.s*.68,1.6);
+ cg=v.createLinearGradient(0,cY-C.s*.12,0,cY+C.s*.12);cg.addColorStop(0,hs(hue,90,70,0));cg.addColorStop(.5,hs(hue,90,88,.45*IN));cg.addColorStop(1,hs(hue,90,70,0));v.fillStyle=cg;v.fillRect(coreX-.6,cY-C.s*.12,1.2,C.s*.24);
+ drawB(6);
+ /* ondes de choc (liquidations, baleines, nouveaux blocs) */
+ for(let i=RIP.length-1;i>=0;i--){const q=RIP[i];q.age+=dt*.6;const rr=R*(.08+q.age*1.25);v.lineWidth=1+q.big*1.5;v.strokeStyle=hs(hue,100,80,(1-q.age)*.55*Math.min(1,q.big));v.beginPath();v.ellipse(cx,dY,rr,rr*tilt,0,0,6.283);v.stroke();if(q.age>=1)RIP.splice(i,1)}
+ v.globalCompositeOperation='source-over';
+ /* ---------- BLOOM : version floue additionnée = vraie lueur ---------- */
+ b1.clearRect(0,0,B1.width,B1.height);b1.drawImage(V,0,0,B1.width,B1.height);b2.clearRect(0,0,B2.width,B2.height);b2.drawImage(B1,0,0,B2.width,B2.height);
+ g.globalCompositeOperation='lighter';g.globalAlpha=.7;g.drawImage(B2,0,0,SW,SH);g.globalAlpha=.5;g.drawImage(B1,0,0,SW,SH);g.globalAlpha=1;g.drawImage(V,0,0,SW,SH);g.globalCompositeOperation='source-over';
+ /* ---------- HUD : anneaux gradués + étiquettes ---------- */
+ g.globalAlpha=IN;g.lineWidth=1;for(let k=0;k<3;k++){const rr=R*(1.2+k*.17);g.strokeStyle=hs(hue,70,65,.2-k*.05);g.setLineDash(k===0?[]:k===1?[2,8]:[40,18]);g.lineDashOffset=k?-t/(70+k*30)*(k%2?1:-1):0;g.beginPath();g.ellipse(cx,dY,Math.min(rr,C.s*.5),rr*tilt,0,0,6.283);g.stroke()}
+ g.setLineDash([]);const rr=R*1.2;for(let i=0;i<90;i++){const a=i/90*6.283+t/40000,c=Math.cos(a),s=Math.sin(a),Lk=i%5?4:9;g.strokeStyle=hs(hue,60,72,(s>0?.45:.15));g.beginPath();g.moveTo(cx+c*rr,dY+s*rr*tilt);g.lineTo(cx+c*(rr+Lk),dY+s*(rr+Lk)*tilt);g.stroke()}
+ if(C.s>420){g.font='10px JetBrains Mono';const lab=(x,y,l,val,al)=>{g.textAlign=al;g.fillStyle='#6f7680';g.fillText(l,x,y);g.font='600 14px JetBrains Mono';g.fillStyle='#e6e8ee';g.fillText(val,x,y+16);g.font='10px JetBrains Mono'};const f=A.indicateurs&&A.indicateurs[0];
+  lab(C.x+20,cY-26,'PEUR & AVIDITÉ',f?f.valeur+' / 100':'—','left');lab(C.x+C.s-20,cY-26,'FUNDING BTC',fund.BTC!=null?sg(fund.BTC,4)+' %':'—','right')}
+ g.globalAlpha=1}
+function coreClick(e){const s=$('#stage').getBoundingClientRect(),x=e.clientX-s.left,y=e.clientY-s.top,hit=BOX.filter(b=>x>=b.x0-3&&x<=b.x1+3&&y>=b.y0-8&&y<=b.y1).sort((a,b)=>a.z-b.z)[0],bi=$('#binfo');
+ if(hit){const q=BLD[hit.i].b,age=Math.max(0,Math.round((Date.now()/1000-q.timestamp)/60));bi.innerHTML=`<b>BLOC #${fmt(q.height,0)}</b>${hit.i===0?' <span class="cy">· le plus récent</span>':''}<br>${fmt(q.tx_count,0)} transactions · ${fmt(q.size/1e6,2)} Mo<br><span class="mu">miné il y a ${age<60?age+' min':Math.round(age/60)+' h'}${chainOK?'':' · données simulées'}</span>`;
+  const cr=$('#core').getBoundingClientRect();bi.style.left=Math.min(cr.width-250,Math.max(10,e.clientX-cr.left+12))+'px';bi.style.top=Math.max(10,e.clientY-cr.top-70)+'px';bi.classList.add('on');return}
+ bi.classList.remove('on');$('#app').classList.add('suck');setTimeout(()=>{openOv('hub');setTimeout(()=>$('#app').classList.remove('suck'),80)},420)}
 /* ================= PRIX ================= */
 for(const a in SY){const d=E('div','coin',`<div class="s"><b>${a}</b><span class="mu" id="c_${a}">—</span></div><canvas id="sp_${a}"></canvas><span class="v" id="p_${a}">—</span><div class="rg"><span id="lo_${a}">—</span><span class="t"><i id="rg_${a}"></i></span><span id="hi_${a}">—</span></div>`);$('#coins').append(d)}
 function spark(a){const c=$('#sp_'+a),s=spk[a];if(!c||s.length<2)return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w*2){c.width=w*2;c.height=h*2}const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const mn=Math.min(...s),mx=Math.max(...s),rg=(mx-mn)||1,col=ch[a]>=0?'69,240,160':'255,61,110';
@@ -235,17 +286,17 @@ function spark(a){const c=$('#sp_'+a),s=spk[a];if(!c||s.length<2)return;const w=
 setInterval(()=>{for(const a in SY){if(px[a]!=null){spk[a].push(px[a]);if(spk[a].length>120)spk[a].shift();spark(a)}}},1000);
 function wsPrices(){const ws=new WebSocket('wss://stream.binance.com:9443/stream?streams='+Object.values(SY).map(s=>s.toLowerCase()+'@ticker').join('/'));
  ws.onopen=()=>$('#d_ws').className='dot ok';ws.onclose=()=>{$('#d_ws').className='dot ko';setTimeout(wsPrices,3000)};
- ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.replace('USDT',''),p=+d.c,old=px[a];px[a]=p;ch[a]=+d.P;flux++;const dp=p<100?3:2,v=$('#p_'+a);v.textContent='$'+fmt(p,dp);
+ ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.replace('USDT',''),p=+d.c,old=px[a];if(old!=null&&old!==p)fire('coins',.7);px[a]=p;ch[a]=+d.P;flux++;const dp=p<100?3:2,v=$('#p_'+a);v.textContent='$'+fmt(p,dp);
   $('#lo_'+a).textContent=fmt(d.l,p<100?2:0);$('#hi_'+a).textContent=fmt(d.h,p<100?2:0);$('#rg_'+a).style.left=Math.max(0,Math.min(100,(p-d.l)/((d.h-d.l)||1)*100))+'%';
   if(old!=null&&old!==p){v.classList.remove('fu','fd');void v.offsetWidth;v.classList.add(p>old?'fu':'fd');setTimeout(()=>v.classList.remove('fu','fd'),400)}
   const c=$('#c_'+a);c.textContent=sg(ch[a])+' %';c.className=ch[a]>=0?'up':'dn';
   if(a==='BTC'){$('#cpr').textContent='$'+fmt(p);$('#cmood').innerHTML=`<span class="${ch.BTC>=0?'up':'dn'}">${sg(ch.BTC)} % sur 24 h</span> <span class="mu">· ${ch.BTC<=-3?'pression vendeuse':ch.BTC>=3?'pression acheteuse':'marché indécis'}</span>`}
   $('#tk').innerHTML=Object.keys(px).map(k=>`${k} <b class="${ch[k]>=0?'up':'dn'}">$${fmt(px[k])} (${sg(ch[k])}%)</b>`).join(' &nbsp;//&nbsp; ')+' &nbsp;//&nbsp; '+(window.__news||'RADAR CORE · données Binance + blockchain en direct')}}
-setInterval(()=>{$('#h_flux').textContent=(flux-lastFlux)+' maj/s';lastFlux=flux},1000);
+setInterval(()=>{$('#h_flux').textContent=(flux-lastFlux)+' maj/s';lastFlux=flux;if(BLD.length){const q=BLD[0].b,mn=Math.max(0,Math.round((Date.now()/1000-q.timestamp)/60));$('#h_blk').textContent=chainOK?'#'+q.height+' · '+mn+' min':'HORS LIGNE'}},1000);
 async function baseLoad(){const t0=Date.UTC(2026,11,1);for(const a in SY){try{const k=await fetch(`https://api.binance.com/api/v3/klines?symbol=${SY[a]}&interval=1h&startTime=${t0}&limit=1`).then(r=>r.json());base[a]=+k[0][1]}catch(e){}}}
 function cmp(){const r=Object.keys(SY).map(a=>[a,base[a]&&px[a]?(px[a]/base[a]-1)*100:null]);const mx=Math.max(1,...r.map(x=>Math.abs(x[1]||0)));
  $('#cmpL').innerHTML=r.map(([a,v])=>`<div class="sc"><b>${a}</b><span class="mu">${v==null?'…':''}</span><s class="${v>=0?'up':'dn'}" style="color:inherit">${v==null?'—':sg(v,1)+' %'}</s><i style="--w:${v==null?0:Math.abs(v)/mx*100}%"></i></div>`).join('')}
-setInterval(cmp,2000);
+setInterval(()=>{cmp();fire('cmp',.6)},2000);
 /* BOUGIES */
 let cur='BTC',intv='1m',candChart,candS,candWs;
 const LW={layout:{background:{color:'transparent'},textColor:'#6f7680',fontSize:13},grid:{vertLines:{color:'#0d0f12'},horzLines:{color:'#0d0f12'}},timeScale:{timeVisible:true,secondsVisible:false,borderColor:'#16191e'},rightPriceScale:{borderColor:'#16191e'},autoSize:true};
@@ -266,7 +317,7 @@ async function loadNorm(){nChart=LightweightCharts.createChart($('#cn'),LW);cons
  setInterval(()=>{for(const a in nS)if(px[a])nS[a].s.update({time:nS[a].t,value:(px[a]/nS[a].base-1)*100})},1000)}
 /* FUNDING */
 async function funding(){try{const rows=[];for(const a in SY){const d=await fetch('https://fapi.binance.com/fapi/v1/premiumIndex?symbol='+SY[a]).then(r=>r.json()),f=+d.lastFundingRate*100;fund[a]=f;rows.push(`<tr><td><b>${a}</b></td><td class="${f>=0?'up':'dn'}">${sg(f,4)} %</td><td>${f>=0?'Acheteurs paient les vendeurs':'Vendeurs paient les acheteurs'}</td><td>${fmt(d.markPrice)} $</td></tr>`)}
- $('#fund').innerHTML='<tr><th>Actif</th><th>Taux / 8 h</th><th>Sens</th><th>Prix du contrat</th></tr>'+rows.join('');
+ fire('fund',.9);$('#fund').innerHTML='<tr><th>Actif</th><th>Taux / 8 h</th><th>Sens</th><th>Prix du contrat</th></tr>'+rows.join('');
  $('#mFund').innerHTML=Object.keys(fund).map(a=>`<div class="ln"><span><b>${a}</b> <span class="mu">${fund[a]>=0?'les acheteurs paient':'les vendeurs paient'}</span></span><span class="${fund[a]>=0?'up':'dn'}">${sg(fund[a],4)} %</span></div>`).join('')}catch(e){}}
 /* LIQUIDATIONS */
 const LIQ=[];
@@ -274,7 +325,7 @@ const liqHTML=x=>`<div class="ln"><span class="${x.long?'dn':'up'}">${x.long?'LO
 const liqFull=x=>`<div><span class="${x.long?'dn':'up'}">${x.long?'LONG liq.':'SHORT liq.'}</span> ${x.s} <b>$${fmt(x.n,0)}</b> <span class="mu">@ ${fmt(x.p)}</span></div>`;
 function wsLiq(){const ws=new WebSocket('wss://fstream.binance.com/ws/!forceOrder@arr');
  ws.onopen=()=>$('#d_liq').className='dot ok';ws.onclose=()=>{$('#d_liq').className='dot ko';setTimeout(wsLiq,4000)};
- ws.onmessage=m=>{const o=JSON.parse(m.data).o,n=+o.q*+o.ap;if(n<CFG.LIQ_MIN)return;const long=o.S==='SELL';long?liqL+=n:liqS+=n;pulse=Math.min(1,pulse+n/2e6);
+ ws.onmessage=m=>{const o=JSON.parse(m.data).o,n=+o.q*+o.ap;if(n<CFG.LIQ_MIN)return;const long=o.S==='SELL';long?liqL+=n:liqS+=n;fire('liq',n>=1e5?1.6:.9);pulse=Math.min(1,pulse+n/2e6);
   LIQ.unshift({long,s:o.s.replace('USDT',''),n,p:+o.ap});if(LIQ.length>80)LIQ.pop();
   $('#mLiq').innerHTML=LIQ.slice(0,5).map(liqHTML).join('');$('#liqF').innerHTML=LIQ.map(liqFull).join('');$('#liqtot').textContent=`${fmt((liqL+liqS)/1e6,1)} M$`;
   const tt=liqL+liqS;$('#lsL').style.width=(liqL/tt*100)+'%';$('#lsS').style.width=(liqS/tt*100)+'%';
@@ -285,8 +336,8 @@ const whFull=x=>`<div>${x.sat?'<span class="tag h">SATOSHI</span>':''}<b>${fmt(x
 function wsChain(){const ws=new WebSocket('wss://ws.blockchain.info/inv');
  ws.onopen=()=>{$('#d_wh').className='dot ok';ws.send(JSON.stringify({op:'unconfirmed_sub'}));CFG.SATOSHI.forEach(a=>ws.send(JSON.stringify({op:'addr_sub',addr:a})))};
  ws.onclose=()=>{$('#d_wh').className='dot ko';setTimeout(wsChain,4000)};
- ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.op!=='utx')return;const x=d.x,tot=x.out.reduce((s,o)=>s+o.value,0)/1e8,sat=x.inputs.some(i=>i.prev_out&&CFG.SATOSHI.includes(i.prev_out.addr));
-  if(tot<CFG.WHALE_BTC&&!sat)return;whN++;pulse=Math.min(1,pulse+.5);WH.unshift({t:tot,sat,h:x.hash,usd:px.BTC?tot*px.BTC:0});if(WH.length>60)WH.pop();
+ ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.op!=='utx')return;rain();const x=d.x,tot=x.out.reduce((s,o)=>s+o.value,0)/1e8,sat=x.inputs.some(i=>i.prev_out&&CFG.SATOSHI.includes(i.prev_out.addr));
+  if(tot<CFG.WHALE_BTC&&!sat)return;whN++;fire('wh',2);pulse=Math.min(1,pulse+.5);WH.unshift({t:tot,sat,h:x.hash,usd:px.BTC?tot*px.BTC:0});if(WH.length>60)WH.pop();
   $('#mWh').innerHTML=WH.slice(0,4).map(whHTML).join('');$('#whF').innerHTML=WH.map(whFull).join('');
   if(sat){$('#h_sat').textContent='MOUVEMENT !';$('#h_sat').className='dn';pulse=1;beep();toast('ALERTE SATOSHI : une adresse de l\'époque de Satoshi bouge ! '+fmt(tot,2)+' BTC')}
   else if(tot>=2000)toast(`Baleine : ${fmt(tot,0)} BTC (≈ $${fmt(tot*(px.BTC||0),0)})`)}}
@@ -314,7 +365,7 @@ async function ana(){try{Object.assign(A,await fetch('analyses.json?'+Date.now()
  $('#carnet').innerHTML='<tr><th>Prévision</th><th>Proba</th><th>Échéance</th></tr>'+A.carnet.map(c=>`<tr><td>${esc(c.prevision)}</td><td>${c.proba} %</td><td>${esc(c.echeance)}</td></tr>`).join('');
  $('#ind').innerHTML=A.indicateurs.map(i=>`<tr><td>${esc(i.indicateur)}</td><td><b>${fmt(i.valeur,i.valeur%1?2:0)} ${esc(i.unite)}</b></td></tr>`).join('');
  $('#concept').innerHTML=`<h3 class="cy" style="margin-bottom:8px;font-size:14px">CONCEPT DU JOUR : ${esc(A.resume.concept_titre)}</h3><p>${esc(A.resume.concept_texte)}</p><p class="mu" style="margin-top:8px">${esc(A.resume.concept_exemple)}</p>`;
- const th=['Tout',...new Set(A.evenements.map(e=>e.theme))],f=$('#evf');f.innerHTML='';th.forEach(t=>{const b=E('button',t===evf?'on':'',t);b.onclick=()=>{evf=t;ana2()};f.append(b)});ana2();setTimeout(anchors,50)}
+ const th=['Tout',...new Set(A.evenements.map(e=>e.theme))],f=$('#evf');f.innerHTML='';th.forEach(t=>{const b=E('button',t===evf?'on':'',t);b.onclick=()=>{evf=t;ana2()};f.append(b)});ana2();setTimeout(()=>{anchors();fire('news',1);fire('ag',.8)},80)}
 function ana2(){[...$('#evf').children].forEach(b=>b.classList.toggle('on',b.textContent===evf));
  $('#ev').innerHTML=A.evenements.filter(e=>evf==='Tout'||e.theme===evf).map(e=>`<div class="card"><span class="badge b-${e.statut.split(' ')[0]}">${esc(e.statut)}</span><span class="tag">${esc(e.theme)}</span><span class="mu">${esc(e.date)}</span><br><b>${esc(e.titre)}</b><br>${esc(e.explication)}<br><span class="mu">Effet : ${esc(e.impact)}</span>${e.source_url?`<br><a href="${esc(e.source_url)}" target="_blank" rel="noopener" class="cy">${esc(e.source_nom)}</a>`:''}</div>`).join('')}
 /* GLOSSAIRE */
@@ -325,7 +376,7 @@ $('#gl').innerHTML=GL.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('');
 const MODS=[['candles','Bougies','Les prix en bougies, en direct'],['compare','Comparaison','BTC, ETH, SOL en % depuis le 1er décembre'],['liq','Liquidations','Positions à levier fermées de force'],['whales','Baleines','Gros transferts BTC + alerte Satoshi'],['funding','Funding','Qui paie qui sur les contrats perpétuels'],['x','Fil X','Ta liste de 15 comptes'],['news','Infos','Mots-clés + infos vérifiées par Claude'],['scn','Scénarios','Tous les cas possibles par actif'],['agenda','Agenda','Événements à venir et leurs effets'],['pf','Portefeuille','1 000 € fictifs, journal, indicateurs'],['acad','Académie','Concept du jour et glossaire']];
 $('#hub').innerHTML=MODS.map(([k,l,d],i)=>`<a data-h="${k}"><em>${String(i+1).padStart(2,'0')}</em><b>${l}</b><span>${d}</span></a>`).join('');
 $('#hub').onclick=e=>{const a=e.target.closest('[data-h]');if(a)openOv(a.dataset.h)};
-document.addEventListener('click',e=>{if(e.target.closest('#ov'))return;const t=e.target.closest('[data-o]');if(t)openOv(t.dataset.o);else if(e.target.closest('#core'))openOv('hub')});
+document.addEventListener('click',e=>{if(e.target.closest('#ov'))return;const t=e.target.closest('[data-o]');if(t)openOv(t.dataset.o);else if(e.target.closest('#core'))coreClick(e)});
 const TITLES={hub:'Noyau',candles:'Bougies en direct',compare:'BTC · ETH · SOL depuis le 1er déc.',liq:'Liquidations en direct',whales:'Baleines BTC & alerte Satoshi',funding:'Funding',x:'Fil X',news:'Infos',scn:'Scénarios par actif',agenda:'Agenda',pf:'Portefeuille fictif & journal',acad:'Académie'};
 const inited={};
 function openOv(k){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s_'+k));$('#ovt').textContent=TITLES[k];$('#ovb').style.display=k==='hub'?'none':'inline';$('#ov').classList.add('on');$('#ov').scrollTop=0;
@@ -335,5 +386,6 @@ function openOv(k){document.querySelectorAll('.sec').forEach(s=>s.classList.togg
 function closeOv(){$('#ov').classList.remove('on')}
 $('#ovx').onclick=closeOv;$('#ovb').onclick=()=>openOv('hub');addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 setInterval(()=>document.documentElement.style.setProperty('--ac',`hsl(${hueOf(mood).toFixed(0)} 90% 66%)`),500);
-resize();requestAnimationFrame(frame);wsPrices();wsLiq();wsChain();baseLoad();funding();setInterval(funding,60000);news();setInterval(news,300000);ana();setInterval(ana,600000);
+document.querySelectorAll('#top,.tick,.side .blk,#hud,#hud2,#cta,#foot>div').forEach((e,i)=>{e.setAttribute('data-in','');e.style.animationDelay=(1.2+i*.09)+'s'});setTimeout(anchors,3200);
+resize();requestAnimationFrame(frame);chainLoad();setInterval(tipPoll,20000);wsPrices();wsLiq();wsChain();baseLoad();funding();setInterval(funding,60000);news();setInterval(news,300000);ana();setInterval(ana,600000);
 </script></body></html>
