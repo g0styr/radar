@@ -1,103 +1,128 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>RADAR // CORE</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
-:root{--bg:#020304;--fg:#eef3f6;--mu:#8795a0;--ln:#1b252c;--up:#5fe3a1;--dn:#ff5a5f;--am:#ffc857;--cy:#5ec8ff;--hue:195}
+:root{--bg:#030304;--fg:#e4e8ec;--mu:#7d868e;--ln:#1c2127;--up:#6ee7a8;--dn:#ff4d6d;--am:#e8c36a;--ac:#b48cff;--cy:var(--ac)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:radial-gradient(ellipse at 50% 45%,#07121a 0,#020304 62%);color:var(--fg);font:400 15px/1.55 'JetBrains Mono',monospace;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+body{background:#030304;color:var(--fg);font:400 14px/1.5 'JetBrains Mono',monospace;overflow-x:hidden}
 h1,h2,h3,.cv{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}.am{color:var(--am)}.cy{color:var(--cy)}
-#top{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid var(--ln);position:relative;z-index:5;flex-wrap:wrap}
-#logo{font-size:20px;position:relative}
-#logo.gl{text-shadow:-2px 0 var(--cy),2px 0 var(--dn)}
-.st{margin-left:auto;display:flex;gap:14px;color:var(--mu);font-size:13px;align-items:center}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#444;margin-right:5px}.dot.ok{background:var(--up);box-shadow:0 0 7px var(--up)}.dot.ko{background:var(--dn)}
-.tick{border-bottom:1px solid var(--ln);overflow:hidden;white-space:nowrap;padding:6px 0;color:var(--mu);font-size:13px}
-.tick div{display:inline-block;animation:tk 70s linear infinite;padding-left:100%}@keyframes tk{to{transform:translateX(-100%)}}
-#stage{display:grid;grid-template-columns:minmax(260px,330px) 1fr minmax(260px,330px);gap:16px;padding:14px 18px;min-height:calc(100vh - 90px)}
-.col{display:flex;flex-direction:column;gap:14px;z-index:3}
-.p{border:1px solid var(--ln);padding:14px;position:relative;background:rgba(6,11,15,.72);backdrop-filter:blur(4px)}
-.p:before,.p:after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--cy)}.p:before{left:-1px;top:-1px;border-right:0;border-bottom:0}.p:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-.p h3{font-size:12px;color:var(--mu);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
-.coin{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--ln)}.coin:last-child{border:0}
-.coin b{font:600 14px 'Chakra Petch';letter-spacing:.12em;color:var(--mu)}.coin .v{font:600 24px 'Chakra Petch'}.coin .c{font-size:14px;min-width:78px;text-align:right}
-.fl-up{animation:fu .6s}.fl-dn{animation:fd .6s}@keyframes fu{from{background:rgba(95,227,161,.28)}}@keyframes fd{from{background:rgba(255,90,95,.28)}}
-.mini div{padding:4px 0;border-bottom:1px dashed var(--ln);font-size:13px}
-.mini div:last-child{border:0}
-#orbwrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:560px}
-#orbbox{position:relative;width:100%;height:min(66vh,640px);min-height:430px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}.am{color:var(--am)}.cy{color:var(--ac)}
+#app{display:grid;grid-template-rows:auto auto 1fr auto;height:100vh;min-height:640px}
+#top{display:flex;align-items:center;gap:18px;padding:8px 16px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+#logo{font-size:17px}#logo.gl{text-shadow:-2px 0 var(--ac),2px 0 var(--dn)}
+.st{margin-left:auto;display:flex;gap:16px;color:var(--mu);font-size:12px;align-items:center}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#444;margin-right:5px}.dot.ok{background:var(--up);box-shadow:0 0 6px var(--up)}.dot.ko{background:var(--dn)}
+.tick{border-bottom:1px solid var(--ln);overflow:hidden;white-space:nowrap;padding:4px 0;color:var(--mu);font-size:12px}
+.tick div{display:inline-block;animation:tk 80s linear infinite;padding-left:100%}@keyframes tk{to{transform:translateX(-100%)}}
+#stage{display:grid;grid-template-columns:minmax(270px,23vw) 1fr minmax(270px,23vw);gap:10px;padding:10px 12px;min-height:0}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;scrollbar-width:none}.col::-webkit-scrollbar{display:none}
+.p{border:1px solid var(--ln);padding:10px 12px;position:relative;background:rgba(8,9,11,.78);flex:0 0 auto;cursor:pointer;transition:border-color .15s}
+.p:hover{border-color:color-mix(in srgb,var(--ac) 60%,#000)}
+.p:before{content:"";position:absolute;left:-1px;top:-1px;width:9px;height:9px;border-left:1px solid var(--ac);border-top:1px solid var(--ac)}
+.p h3{font-size:11px;color:var(--mu);margin-bottom:2px;display:flex;justify-content:space-between;gap:8px}
+.p .ex{font-size:12px;color:#5d656c;margin-bottom:6px;line-height:1.35}
+.coin{padding:6px 0;border-bottom:1px solid var(--ln)}.coin:last-child{border:0}
+.coin .r1{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center}
+.coin b{font:600 14px 'Chakra Petch';letter-spacing:.12em}
+.coin .c{font-size:12px;display:block}
+.coin .v{font:600 20px 'Chakra Petch';text-align:right}
+.coin canvas{width:100%;height:30px;display:block}
+.rg{height:3px;background:var(--ln);margin:6px 0 2px;position:relative}.rg i{position:absolute;top:-3px;width:2px;height:9px;background:var(--fg);left:50%}
+.hl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}
+.fl-up{animation:fu .5s}.fl-dn{animation:fd .5s}@keyframes fu{from{background:rgba(110,231,168,.22)}}@keyframes fd{from{background:rgba(255,77,109,.22)}}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #12161a;font-size:13px}.row:last-child{border:0}
+.scr{padding:5px 0;border-bottom:1px solid #12161a}.scr:last-child{border:0}
+.scr .a{display:grid;grid-template-columns:48px 1fr auto;gap:8px;font-size:13px;align-items:baseline}
+.scr .a b{font:600 12px 'Chakra Petch';letter-spacing:.1em;color:var(--mu)}.scr .a em{font-style:normal;color:var(--fg)}
+.scr .a s{text-decoration:none;color:var(--ac);font-weight:700}
+.scr .bb{height:2px;background:var(--ln);margin-top:4px}.scr .bb i{display:block;height:100%;background:var(--ac)}
+.lsb{height:4px;display:flex;margin:4px 0 6px;background:var(--ln)}.lsb i{display:block;height:100%}
+#center{position:relative;min-height:0;border:1px solid var(--ln);overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 60%,#0a0710 0,#030304 70%)}
 #orb{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;transform:translate(-50%,-50%);background:rgba(3,8,12,.82);border:1px solid var(--ln);color:var(--fg);font:600 12px 'Chakra Petch';letter-spacing:.12em;padding:7px 12px;cursor:pointer;white-space:nowrap;z-index:4;text-transform:uppercase;transition:border-color .15s,box-shadow .15s}
-.node:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(94,200,255,.45);background:rgba(8,22,32,.95)}
-.node i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cy);margin-right:8px;box-shadow:0 0 8px var(--cy)}
-.node.al i{background:var(--am);box-shadow:0 0 10px var(--am);animation:pu 1s infinite}@keyframes pu{50%{opacity:.25}}
-#core{text-align:center;margin-top:6px;z-index:3}
-#core .pr{font:600 clamp(34px,5vw,58px) 'Chakra Petch';letter-spacing:.04em;line-height:1.1}
-#core .mood{font:600 14px 'Chakra Petch';letter-spacing:.2em;margin-top:2px}
-#headline{max-width:760px;margin:14px auto 0;font-size:17px;line-height:1.5;text-align:center}
-.chip{border:1px solid var(--ln);padding:5px 10px;font-size:13px;cursor:pointer;background:rgba(6,11,15,.7)}.chip:hover{border-color:var(--cy)}
-#ov{position:fixed;inset:0;z-index:70;background:rgba(2,3,4,.94);backdrop-filter:blur(8px);display:none;overflow-y:auto}
+#hud{position:absolute;left:16px;top:12px;pointer-events:none}
+#hud .k{font:600 11px 'Chakra Petch';letter-spacing:.2em;color:var(--mu)}
+#hud .pr{font:600 clamp(34px,4.2vw,58px) 'Chakra Petch';line-height:1.05}
+#hud .mood{font-size:13px;margin-top:2px}
+#hint{position:absolute;right:14px;top:12px;font-size:11px;color:var(--mu);letter-spacing:.15em;pointer-events:none}
+#headline{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 14px;text-align:center;font-size:16px;line-height:1.5;background:linear-gradient(0deg,rgba(3,3,4,.96),rgba(3,3,4,0));pointer-events:none}
+#headline small{display:block;color:var(--mu);font-size:12px;margin-top:3px}
+#dock{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;padding:0 12px 10px}
+.tile{background:rgba(8,9,11,.85);border:1px solid var(--ln);color:var(--fg);font:inherit;text-align:left;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:66px;position:relative}
+.tile:hover{border-color:var(--ac)}
+.tile .tn{font-size:10px;color:var(--mu);letter-spacing:.15em}
+.tile b{font:600 12px 'Chakra Petch';letter-spacing:.14em;text-transform:uppercase}
+.tile .tv{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.al{border-color:var(--am);animation:pu 1s infinite}@keyframes pu{50%{box-shadow:0 0 14px var(--am)}}
+#ov{position:fixed;inset:0;z-index:70;background:rgba(3,3,4,.95);backdrop-filter:blur(8px);display:none;overflow-y:auto}
 #ov.on{display:block}
 #ovin{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
-#ovh{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:sticky;top:0;background:rgba(2,3,4,.96);padding:10px 0;z-index:2;border-bottom:1px solid var(--ln)}
-#ovh h2{font-size:22px}
-#ovx{margin-left:auto;background:none;border:1px solid var(--ln);color:var(--fg);font:inherit;padding:6px 14px;cursor:pointer}#ovx:hover{border-color:var(--cy)}
-.sec{display:none}.sec.on{display:block}
-.sel{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.sel button{background:none;border:1px solid var(--ln);color:var(--mu);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer}.sel button.on{color:var(--fg);border-color:var(--cy)}
+#ovh{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:sticky;top:0;background:rgba(3,3,4,.97);padding:10px 0;z-index:2;border-bottom:1px solid var(--ln)}
+#ovh h2{font-size:21px}
+#ovx{margin-left:auto;background:none;border:1px solid var(--ln);color:var(--fg);font:inherit;padding:6px 14px;cursor:pointer}#ovx:hover{border-color:var(--ac)}
+.sec{display:none;font-size:15px}.sec.on{display:block}
+.sel{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.sel button{background:none;border:1px solid var(--ln);color:var(--mu);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer}.sel button.on{color:var(--fg);border-color:var(--ac)}
 .chartbox{height:62vh;min-height:360px}
 .feed div{padding:7px 0;border-bottom:1px dashed var(--ln)}
-.feed a{color:var(--fg);text-decoration:none}.feed a:hover{color:var(--cy)}
+.feed a{color:var(--fg);text-decoration:none}.feed a:hover{color:var(--ac)}
 .tag{display:inline-block;border:1px solid var(--ln);padding:0 7px;margin-right:8px;font-size:12px;color:var(--mu)}.tag.h{color:var(--am);border-color:var(--am)}
 table{width:100%;border-collapse:collapse}th{color:var(--mu);font-weight:400;text-align:left;border-bottom:1px solid var(--ln);padding:8px}td{padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
-.card{border:1px solid var(--ln);padding:14px;margin-bottom:12px;background:rgba(6,11,15,.6)}
+.card{border:1px solid var(--ln);padding:14px;margin-bottom:12px;background:rgba(8,9,11,.7)}
 .badge{font-size:12px;border:1px solid;padding:0 7px;margin-right:8px}
-.b-Confirmé{color:var(--up)}.b-Non{color:var(--am)}.b-Démenti{color:var(--dn)}.b-Info{color:var(--cy)}
-.ag{cursor:pointer}.ag .more{display:none;margin-top:10px}.ag.open .more{display:block}.ag:hover{border-color:var(--cy)}
-.bar{height:8px;background:var(--ln);margin:6px 0}.bar i{display:block;height:100%;background:var(--cy)}
+.b-Confirmé{color:var(--up)}.b-Non{color:var(--am)}.b-Démenti{color:var(--dn)}.b-Info{color:var(--ac)}
+.ag{cursor:pointer}.ag .more{display:none;margin-top:10px}.ag.open .more{display:block}.ag:hover{border-color:var(--ac)}
+.bar{height:6px;background:var(--ln);margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
 .scn{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--ln)}
 .scn .pc{font:600 24px 'Chakra Petch'}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
-dt{color:var(--cy);margin-top:14px;font-weight:500}dd{color:var(--fg);max-width:820px}
+dt{color:var(--ac);margin-top:14px;font-weight:500}dd{color:var(--fg);max-width:820px}
+.hubg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.hubg button{background:rgba(8,9,11,.85);border:1px solid var(--ln);color:var(--fg);font:inherit;text-align:left;padding:16px;cursor:pointer}.hubg button:hover{border-color:var(--ac)}
+.hubg b{display:block;font:600 15px 'Chakra Petch';letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}.hubg span{color:var(--mu);font-size:13px}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:95;display:flex;flex-direction:column;gap:8px;max-width:360px}
-.toast{background:#06111a;border:1px solid var(--am);padding:10px 14px;font-size:14px}
+.toast{background:#0a0b0e;border:1px solid var(--am);padding:10px 14px;font-size:14px}
 .hint{color:var(--mu);font-size:13px;margin-top:8px}
-@media(max-width:1100px){#stage{grid-template-columns:1fr}#orbwrap{order:-1}.node{position:static;transform:none;display:inline-block;margin:4px}#nodes{display:flex;flex-wrap:wrap;justify-content:center;position:absolute;bottom:0;left:0;right:0}#orbbox{height:56vh;min-height:340px}}
+.chip{border:1px solid var(--ln);padding:5px 10px;font-size:13px;cursor:pointer}
+@media(max-width:1100px){#app{height:auto}#stage{grid-template-columns:1fr}#center{order:-1;height:62vh;min-height:420px}.col{overflow:visible}#dock{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
+<div id="app">
 <div id="top">
  <h1 id="logo">RADAR // CORE</h1>
  <div class="st"><span><i class="dot" id="d_ws"></i>PRIX</span><span><i class="dot" id="d_liq"></i>LIQ.</span><span><i class="dot" id="d_wh"></i>CHAÎNE BTC</span><span id="clock"></span></div>
 </div>
 <div class="tick"><div id="tk">INITIALISATION…</div></div>
-
 <div id="stage">
- <div class="col" id="left">
-  <div class="p"><h3><span>MARCHÉ EN DIRECT</span><span>24 H</span></h3><div id="coins"></div></div>
-  <div class="p"><h3><span>SCÉNARIO DOMINANT</span><span class="mu">clique</span></h3><div id="domL"></div></div>
- </div>
- <div id="orbwrap">
-  <div id="orbbox"><canvas id="orb"></canvas><div id="nodes"></div></div>
-  <div id="core"><div class="pr" id="cpr">—</div><div class="mood" id="cmood">CONNEXION…</div></div>
+ <aside class="col" id="left">
+  <section class="p" data-o="candles"><h3><span>Marché en direct</span><span>24 h</span></h3><div class="ex">Prix en dollars, mis à jour à chaque trade. Clique pour les bougies.</div><div id="coins"></div></section>
+  <section class="p" data-o="scn"><h3><span>Scénario dominant</span><span>Claude</span></h3><div class="ex">Pour chaque actif, le scénario que je juge le plus probable, avec sa probabilité.</div><div id="domL"></div></section>
+  <section class="p" data-o="pf"><h3><span>Indicateurs</span></h3><div id="indL"></div></section>
+ </aside>
+ <section id="center"><canvas id="orb"></canvas>
+  <div id="hud"><div class="k">BTC / USDT</div><div class="pr" id="cpr">—</div><div class="mood" id="cmood">CONNEXION…</div></div>
+  <div id="hint">CLIQUE AU CENTRE · TOUT OUVRIR</div>
   <div id="headline"></div>
- </div>
- <div class="col" id="right">
-  <div class="p"><h3><span>LIQUIDATIONS</span><span id="liqtot" class="mu"></span></h3><div class="mini" id="mLiq"><div class="mu">en attente…</div></div></div>
-  <div class="p"><h3><span>BALEINES BTC</span><span class="mu">≥ 500 BTC</span></h3><div class="mini" id="mWh"><div class="mu">en attente…</div></div></div>
-  <div class="p"><h3><span>PROCHAIN ÉVÉNEMENT</span></h3><div id="mAg" class="mu">…</div></div>
- </div>
+ </section>
+ <aside class="col" id="right">
+  <section class="p" data-o="liq"><h3><span>Liquidations</span><span id="liqtot"></span></h3><div class="ex">Positions à levier fermées de force (≥ 10 000 $). Vert = shorts écrasés, rouge = longs écrasés.</div><div class="lsb"><i id="lsL" style="background:var(--dn);width:50%"></i><i id="lsS" style="background:var(--up);width:50%"></i></div><div id="mLiq"><div class="mu">en attente…</div></div></section>
+  <section class="p" data-o="whales"><h3><span>Baleines BTC</span><span>≥ 500 BTC</span></h3><div class="ex">Gros transferts en cours sur la blockchain. Alerte spéciale si une adresse de Satoshi bouge.</div><div id="mWh"><div class="mu">en attente…</div></div></section>
+  <section class="p" data-o="funding"><h3><span>Funding</span><span>/ 8 h</span></h3><div class="ex">Positif : les acheteurs paient les vendeurs (marché très acheteur).</div><div id="mFund"><div class="mu">…</div></div></section>
+  <section class="p" data-o="agenda"><h3><span>Prochains événements</span></h3><div id="mAg" class="mu">…</div></section>
+ </aside>
+</div>
+<nav id="dock"></nav>
 </div>
 
 <div id="ov"><div id="ovin">
  <div id="ovh"><h2 id="ovt"></h2><button id="ovx">FERMER  [ÉCHAP]</button></div>
+ <div class="sec" id="s_hub"><div class="hubg" id="hubg"></div></div>
  <div class="sec" id="s_candles"><div class="sel" id="selS"></div><div class="sel" id="selI"></div><div class="chartbox" id="cc"></div><div class="hint">Chaque barre = une période : le corps va de l'ouverture à la clôture (vert = hausse, rouge = baisse), la mèche montre le plus haut et le plus bas.</div></div>
  <div class="sec" id="s_compare"><div class="hint" style="margin:0 0 8px">Tout part de 0 % le 1er décembre à 00:00 (UTC). On compare donc la même base pour BTC, ETH et SOL, en dollars (USDT). Une courbe au-dessus de 0 % a monté depuis, en dessous elle a baissé.</div><div class="chartbox" id="cn"></div></div>
  <div class="sec" id="s_liq"><div class="hint" style="margin:0 0 10px">Une liquidation, c'est une position à levier fermée de force par la plateforme quand la perte mange la mise. LONG liq. = un pari à la hausse écrasé. SHORT liq. = un pari à la baisse écrasé. Seuil d'affichage : 10 000 $.</div><div class="feed" id="liqF"></div></div>
  <div class="sec" id="s_whales"><div class="hint" style="margin:0 0 10px">Transactions bitcoin non confirmées de 500 BTC ou plus, vues en direct sur la blockchain. Alerte jaune + son si une adresse de l'époque de Satoshi dépense des coins (surveillées : l'adresse du bloc de départ et celle de la première transaction de Hal Finney). Attention : l'alerte ne marche que si cette page est ouverte.</div><div class="feed" id="whF"></div></div>
  <div class="sec" id="s_funding"><div class="hint" style="margin:0 0 10px">Le funding est un paiement toutes les 8 h entre acheteurs et vendeurs d'un contrat perpétuel (pari à levier sans date de fin). Taux positif : les acheteurs paient les vendeurs, le marché est très acheteur. Taux négatif : l'inverse. Exemple : +0,01 % sur 10 000 $ = 1 $ payé toutes les 8 h.</div><table id="fund"></table></div>
- <div class="sec" id="s_x"><a class="chip" style="display:inline-block;font-size:16px;padding:12px 18px;margin-bottom:14px;color:var(--cy);text-decoration:none" target="_blank" rel="noopener" href="https://x.com/i/lists/2129294484559008007">OUVRIR LA LISTE « RADAR » SUR X ↗</a><div id="xl"><div class="mu">Chargement du fil X intégré… (X bloque parfois l'affichage ici : dans ce cas, utilise le bouton ci-dessus.)</div></div><div class="hint">Les posts viennent de ta liste X « Radar ». Ils ne sont pas vérifiés : le tri vrai/faux est fait dans mes relevés.</div></div>
+ <div class="sec" id="s_x"><a class="chip" style="display:inline-block;font-size:16px;padding:12px 18px;margin-bottom:14px;color:var(--ac);text-decoration:none" target="_blank" rel="noopener" href="https://x.com/i/lists/2129294484559008007">OUVRIR LA LISTE « RADAR » SUR X ↗</a><div id="xl"><div class="mu">Chargement du fil X intégré… (X bloque parfois l'affichage ici : dans ce cas, utilise le bouton ci-dessus.)</div></div><div class="hint">Les posts viennent de ta liste X « Radar ». Ils ne sont pas vérifiés : le tri vrai/faux est fait dans mes relevés.</div></div>
  <div class="sec" id="s_news"><div class="g2"><div><h3 class="mu" style="margin-bottom:8px">FIL MOTS-CLÉS</h3><div class="sel" id="nwf"></div><div class="feed" id="nw"></div></div><div><h3 class="mu" style="margin-bottom:8px">INFOS VÉRIFIÉES PAR CLAUDE</h3><div class="sel" id="evf"></div><div id="ev"></div></div></div></div>
  <div class="sec" id="s_scn"><div id="scn"></div></div>
  <div class="sec" id="s_agenda"><div class="hint" style="margin:0 0 10px">Clique sur un événement pour voir pourquoi il compte et ce qui peut arriver.</div><div id="agL"></div></div>
@@ -112,89 +137,115 @@ const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=(n,d=2)=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const SY={BTC:'BTCUSDT',ETH:'ETHUSDT',SOL:'SOLUSDT'};
-const px={},ch={},A={};let mood=0;
+const px={},ch={},hl={},A={},spk={BTC:[],ETH:[],SOL:[]},base={},fund={};let mood=0,liqL=0,liqS=0,whN=0,newsN=0;
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('fr-FR'),1000);
 setInterval(()=>{const l=$('#logo');l.classList.add('gl');setTimeout(()=>l.classList.remove('gl'),150)},7000);
 function toast(h){const t=E('div','toast',h);$('#toasts').append(t);setTimeout(()=>t.remove(),9000)}
 function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=520;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start();setTimeout(()=>o.stop(),500)}catch(e){}}
-/* ORB */
-const cv=$('#orb'),cx2=cv.getContext('2d');let W=0,H=0;const DPR=Math.min(devicePixelRatio||1,2),stars=[],parts=[],NP=innerWidth<700?900:1900;
-function initOrb(){const r=$('#orbbox').getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx2.setTransform(DPR,0,0,DPR,0,0);
- stars.length=0;for(let i=0;i<140;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.3+.2,a:Math.random()});
- parts.length=0;for(let i=0;i<NP;i++){const u=Math.pow(Math.random(),1.7);parts.push({r:1.45+u*3.2,a:Math.random()*6.283,s:Math.random()*1.6+.4,b:Math.random()})}}
+/* ===== MODULES ===== */
+const MODS=[['candles','Bougies','Les prix en bougies, en direct, BTC/ETH/SOL'],['compare','Comparaison','BTC, ETH, SOL en % depuis le 1er décembre'],['liq','Liquidations','Positions à levier fermées de force'],['whales','Baleines','Gros transferts BTC + alerte Satoshi'],['funding','Funding','Qui paie qui sur les contrats perpétuels'],['x','Fil X','Ta liste de 15 comptes à suivre'],['news','Infos','Mots-clés + infos vérifiées par Claude'],['scn','Scénarios','Les cas possibles par actif, avec probabilités'],['agenda','Agenda','Événements à venir et ce qu\'ils changent'],['pf','Portefeuille','Portefeuille fictif de 1 000 € et journal'],['acad','Académie','Concept du jour et glossaire']];
+MODS.forEach(([k,l],i)=>{const b=E('button','tile',`<span class="tn">${String(i+1).padStart(2,'0')}</span><b>${l}</b><span class="tv" id="t_${k}">—</span>`);b.dataset.o=k;b.id='tile_'+k;$('#dock').append(b)});
+$('#hubg').innerHTML=MODS.map(([k,l,d])=>`<button data-o="${k}"><b>${l}</b><span>${d}</span></button>`).join('');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t&&!e.target.closest('#ov'))openOv(t.dataset.o);else if(e.target.closest('#hubg [data-o]'))openOv(e.target.closest('[data-o]').dataset.o)});
+$('#center').addEventListener('click',()=>openOv('hub'));
+/* ===== VORTEX ===== */
+const cv=$('#orb'),cx2=cv.getContext('2d');let W=0,H=0;const DPR=Math.min(devicePixelRatio||1,2),stars=[],NP=innerWidth<700?900:1700,P=[],GLY=[];
+const GCH='0123456789ABCDEF$%+-';
+function initOrb(){const r=$('#center').getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx2.setTransform(DPR,0,0,DPR,0,0);
+ stars.length=0;for(let i=0;i<90;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.2+.2,a:Math.random()});
+ P.length=0;for(let i=0;i<NP;i++)P.push({u:Math.random(),a:Math.random()*6.283,s:.5+Math.random()*.9,w:.6+Math.random()*.8,j:Math.random()-.5,b:Math.floor(Math.random()*6)});
+ GLY.length=0;for(let i=0;i<120;i++)GLY.push({a:i/120*6.283,c:GCH[Math.floor(Math.random()*GCH.length)]})}
 addEventListener('resize',initOrb);
-let tm=0;
-function frame(t){requestAnimationFrame(frame);const dt=Math.min((t-tm)/1000||.016,.05);tm=t;
- const tgt=ch.BTC!=null?Math.max(-1,Math.min(1,ch.BTC/12)):0;mood+=(tgt-mood)*.02;
- const hue=mood>=0?195-mood*45:195+mood*195;
- const R=Math.min(W,H)*.105,cx=W/2,cy=H*.5,spd=.5+Math.abs(mood)*1.4,tilt=.30,rot=-.18;
- cx2.globalCompositeOperation='source-over';cx2.fillStyle='rgba(2,3,4,.22)';cx2.fillRect(0,0,W,H);
- for(const s of stars){cx2.fillStyle=`rgba(200,220,240,${.15+.35*Math.abs(Math.sin(t/1500+s.a*9))})`;cx2.fillRect(s.x,s.y,s.s,s.s)}
+let tm=0,accH=285;
+function accent(){const hue=mood>=0?285-mood*125:285+(-mood)*60;accH+=(hue-accH)*.15;document.documentElement.style.setProperty('--ac',`hsl(${accH.toFixed(0)} 88% 66%)`)}
+function frame(t){requestAnimationFrame(frame);if(!W)return;const dt=Math.min((t-tm)/1000||.016,.05);tm=t;
+ const tgt=ch.BTC!=null?Math.max(-1,Math.min(1,ch.BTC/10)):0;mood+=(tgt-mood)*.02;
+ const hue=mood>=0?285-mood*125:285+(-mood)*60,spd=.7+Math.abs(mood)*1.3;
+ const cx=W/2,Rt=Math.min(W*.36,H*.46),rimY=H*.30,apY=H*.76,tilt=.28,AC=l=>`hsla(${hue},90%,${l}%,`;
+ cx2.globalCompositeOperation='source-over';cx2.fillStyle='rgba(3,3,4,.2)';cx2.fillRect(0,0,W,H);
+ for(const s of stars){cx2.fillStyle=`rgba(210,215,225,${.1+.3*Math.abs(Math.sin(t/1700+s.a*9))})`;cx2.fillRect(s.x,s.y,s.s,s.s)}
  cx2.globalCompositeOperation='lighter';
- const draw=back=>{for(const p of parts){p.a+=dt*spd*p.s*2.2/Math.pow(p.r,1.5);const r=p.r*R,c=Math.cos(p.a),s=Math.sin(p.a),isBack=s<0;if(isBack!==back)continue;
-  let x=r*c,y=r*s*tilt;if(isBack){const lens=R*1.25*Math.pow(1.5/p.r,1.1);y=-(Math.abs(y)+lens*Math.pow(Math.abs(c),.35)*.9)}
-  const X=cx+x*Math.cos(rot)-y*Math.sin(rot),Y=cy+x*Math.sin(rot)+y*Math.cos(rot),heat=1-(p.r-1.45)/3.2,l=45+heat*45,a=(.25+p.b*.55)*(isBack?.8:1);
-  cx2.fillStyle=`hsla(${hue+heat*(mood<0?18:-14)},95%,${l}%,${a})`;cx2.fillRect(X,Y,1.6+heat*1.2,1.6+heat*1.2)}};
- draw(true);
- const g=cx2.createRadialGradient(cx,cy,R*.98,cx,cy,R*1.55);g.addColorStop(0,`hsla(${hue},100%,85%,.85)`);g.addColorStop(.18,`hsla(${hue},100%,60%,.35)`);g.addColorStop(1,'hsla(0,0%,0%,0)');
- cx2.fillStyle=g;cx2.beginPath();cx2.arc(cx,cy,R*1.55,0,6.283);cx2.fill();
- cx2.globalCompositeOperation='source-over';cx2.fillStyle='#000';cx2.beginPath();cx2.arc(cx,cy,R*.97,0,6.283);cx2.fill();
- cx2.globalCompositeOperation='lighter';draw(false);
+ /* particules du vortex */
+ for(const p of P){p.u+=dt*spd*p.s*(.05+.55*p.u*p.u);if(p.u>=1){p.u=0;p.a=Math.random()*6.283}p.a+=dt*spd*p.w*(.35+2.6*p.u);
+  const r=Rt*Math.pow(1-p.u,1.7)*(1+p.j*.14)+Rt*.012,sn=Math.sin(p.a);p.x=cx+r*Math.cos(p.a);p.y=rimY+(apY-rimY)*p.u+r*sn*tilt;p.d=(sn+1)/2}
+ for(let b=0;b<6;b++){cx2.fillStyle=AC(52+b*7)+(.28+b*.1)+')';for(const p of P)if(p.b===b){const sz=1.2+p.u*1.6+p.d*.6;cx2.fillRect(p.x,p.y,sz,sz)}}
+ /* anneau de glyphes */
+ cx2.font='11px JetBrains Mono';cx2.textAlign='center';
+ for(const g of GLY){const a=g.a+t/9000,sn=Math.sin(a);cx2.fillStyle=AC(78)+(.25+.6*(sn+1)/2)+')';cx2.fillText(g.c,cx+Rt*1.06*Math.cos(a),rimY+Rt*1.06*sn*tilt)}
+ /* bord + anneaux */
  cx2.globalCompositeOperation='source-over';
- for(let k=0;k<3;k++){const rr=R*(5.3+k*.55);cx2.strokeStyle=`hsla(${hue},80%,60%,${.18-k*.04})`;cx2.lineWidth=1;cx2.setLineDash(k==1?[2,10]:k==2?[30,14]:[]);cx2.lineDashOffset=-t/(60+k*40)*(k%2?-1:1);cx2.beginPath();cx2.ellipse(cx,cy,Math.min(rr*1.18,W*.47),Math.min(rr*.86,H*.47),0,0,6.283);cx2.stroke()}
- cx2.setLineDash([]);placeNodes()}
-const MODS=[['candles','Bougies'],['compare','Comparaison'],['liq','Liquidations'],['whales','Baleines'],['funding','Funding'],['x','Fil X'],['news','Infos'],['scn','Scénarios'],['agenda','Agenda'],['pf','Portefeuille'],['acad','Académie']];
-const nodeEls={};for(const [k,l] of MODS){const b=E('button','node',`<i></i>${l}`);b.onclick=()=>openOv(k);$('#nodes').append(b);nodeEls[k]=b}
-let paused=false,ang0=0;document.addEventListener('mouseover',e=>{paused=!!(e.target.closest&&e.target.closest('.node'))});
-function placeNodes(){if(innerWidth<=1100)return;if(!paused)ang0+=.0009;const n=MODS.length;
- MODS.forEach(([k],i)=>{const a=ang0+i/n*6.283-1.57,e=nodeEls[k];e.style.left=(W/2+Math.cos(a)*W*.41)+'px';e.style.top=(H*.5+Math.sin(a)*H*.43)+'px'})}
-/* PRIX */
-for(const a in SY){const d=E('div','coin',`<b>${a}</b><span class="v" id="p_${a}">—</span><span class="c mu" id="c_${a}">—</span>`);d.id='row_'+a;$('#coins').append(d)}
+ cx2.strokeStyle=AC(60)+'.55)';cx2.lineWidth=1;cx2.beginPath();cx2.ellipse(cx,rimY,Rt*1.0,Rt*tilt,0,0,6.283);cx2.stroke();
+ for(let k=0;k<2;k++){cx2.strokeStyle=AC(60)+(.2-k*.06)+')';cx2.setLineDash(k?[2,9]:[28,14]);cx2.lineDashOffset=-t/(50+k*40)*(k?-1:1);cx2.beginPath();cx2.ellipse(cx,rimY,Math.min(Rt*(1.3+k*.28),W*.48),Rt*tilt*(1.3+k*.28),0,0,6.283);cx2.stroke()}
+ cx2.setLineDash([]);
+ /* cœur lumineux */
+ cx2.globalCompositeOperation='lighter';
+ const g=cx2.createRadialGradient(cx,apY,0,cx,apY,Rt*.34);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.12,AC(75)+'.55)');g.addColorStop(1,AC(50)+'0)');cx2.fillStyle=g;cx2.beginPath();cx2.arc(cx,apY,Rt*.34,0,6.283);cx2.fill();
+ const bm=cx2.createLinearGradient(0,apY,0,H);bm.addColorStop(0,AC(70)+'.55)');bm.addColorStop(1,AC(70)+'0)');cx2.fillStyle=bm;cx2.fillRect(cx-1,apY,2,H-apY);
+ cx2.globalCompositeOperation='source-over';
+ /* étiquettes liées aux vraies données */
+ if(W>620){const f=A.indicateurs&&A.indicateurs[0];
+  const L=[[.07,.40,.30,.34,'PEUR ET AVIDITÉ',f?f.valeur+' / 100':'—'],[.66,.30,.62,.30,'BTC · 24 H',ch.BTC!=null?(ch.BTC>0?'+':'')+fmt(ch.BTC)+' %':'—'],[.66,.70,.58,.66,'LIQUIDATIONS SESSION',fmt((liqL+liqS)/1e6,1)+' M$'],[.06,.68,.40,.66,'FUNDING BTC',fund.BTC!=null?(fund.BTC>0?'+':'')+fmt(fund.BTC,4)+' %':'—']];
+  for(const [lx,ly,tx,ty,a,b] of L){const x=W*lx,y=H*ly,w=Math.min(190,W*.26),h=42;
+   cx2.strokeStyle=AC(60)+'.35)';cx2.beginPath();cx2.moveTo(lx<.5?x+w:x,y+h/2);cx2.lineTo(W*tx,H*ty);cx2.stroke();
+   cx2.fillStyle='rgba(3,3,4,.78)';cx2.fillRect(x,y,w,h);cx2.strokeStyle=AC(60)+'.5)';cx2.strokeRect(x+.5,y+.5,w,h);
+   cx2.textAlign='left';cx2.font='10px JetBrains Mono';cx2.fillStyle='#7d868e';cx2.fillText(a,x+8,y+14);cx2.font='700 15px JetBrains Mono';cx2.fillStyle='#e4e8ec';cx2.fillText(b,x+8,y+33)}}
+}
+/* ===== PRIX ===== */
+for(const a in SY){const d=E('div','coin',`<div class="r1"><div><b>${a}</b><span class="c mu" id="c_${a}">—</span></div><canvas class="sp" id="sp_${a}"></canvas><span class="v" id="p_${a}">—</span></div><div class="rg"><i id="rg_${a}"></i></div><div class="hl"><span id="lo_${a}">bas 24 h</span><span id="hi_${a}">haut 24 h</span></div>`);d.id='row_'+a;$('#coins').append(d)}
+function spark(a){const c=$('#sp_'+a),s=spk[a];if(!c||s.length<2)return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w*2){c.width=w*2;c.height=h*2}const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const mn=Math.min(...s),mx=Math.max(...s),rg=(mx-mn)||1;x.strokeStyle=(ch[a]>=0?'#6ee7a8':'#ff4d6d');x.lineWidth=2;x.beginPath();s.forEach((v,i)=>{const X=i/(s.length-1)*c.width,Y=c.height-4-(v-mn)/rg*(c.height-8);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}
+setInterval(()=>{for(const a in SY){if(px[a]!=null){spk[a].push(px[a]);if(spk[a].length>90)spk[a].shift();spark(a)}}},1000);
 function wsPrices(){const ws=new WebSocket('wss://stream.binance.com:9443/stream?streams='+Object.values(SY).map(s=>s.toLowerCase()+'@ticker').join('/'));
  ws.onopen=()=>$('#d_ws').className='dot ok';ws.onclose=()=>{$('#d_ws').className='dot ko';setTimeout(wsPrices,3000)};
- ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.replace('USDT',''),p=+d.c,old=px[a];px[a]=p;ch[a]=+d.P;$('#p_'+a).textContent='$'+fmt(p,p<100?3:2);
+ ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.replace('USDT',''),p=+d.c,old=px[a];px[a]=p;ch[a]=+d.P;hl[a]=[+d.l,+d.h];const dp=p<100?3:2;$('#p_'+a).textContent='$'+fmt(p,dp);
+  $('#lo_'+a).textContent='bas '+fmt(d.l,dp);$('#hi_'+a).textContent='haut '+fmt(d.h,dp);$('#rg_'+a).style.left=Math.max(0,Math.min(100,(p-d.l)/((d.h-d.l)||1)*100))+'%';
   if(old!=null&&old!==p){const r=$('#row_'+a);r.classList.remove('fl-up','fl-dn');void r.offsetWidth;r.classList.add(p>old?'fl-up':'fl-dn')}
   const c=$('#c_'+a);c.textContent=(ch[a]>0?'+':'')+fmt(ch[a])+' %';c.className='c '+(ch[a]>=0?'up':'dn');
-  if(a==='BTC'){$('#cpr').textContent='$'+fmt(p);const v=ch.BTC,f=A.indicateurs&&A.indicateurs[0];$('#cmood').innerHTML=`<span class="${v>=0?'up':'dn'}">${v>0?'+':''}${fmt(v)} % · 24 H</span>`+(f?` <span class="mu">· PEUR ET AVIDITÉ ${f.valeur}/100</span>`:'')}
+  if(a==='BTC'){$('#cpr').textContent='$'+fmt(p);const v=ch.BTC;$('#cmood').innerHTML=`<span class="${v>=0?'up':'dn'}">${v>0?'+':''}${fmt(v)} % sur 24 h</span>`}
   $('#tk').innerHTML=Object.keys(px).map(k=>`${k} <b class="${ch[k]>=0?'up':'dn'}">$${fmt(px[k])} (${ch[k]>0?'+':''}${fmt(ch[k])}%)</b>`).join(' &nbsp;//&nbsp; ')+' &nbsp;//&nbsp; INDICES BOURSIERS : retard de 15 min &nbsp;//&nbsp; '+(window.__news||'')}}
+async function baseLoad(){const t0=Date.UTC(2026,11,1);for(const a in SY){try{const k=await fetch(`https://api.binance.com/api/v3/klines?symbol=${SY[a]}&interval=1h&startTime=${t0}&limit=1`).then(r=>r.json());base[a]=+k[0][1]}catch(e){}}}
 /* BOUGIES */
 let cur='BTC',intv='1m',candChart,candS,candWs;
-const LW={layout:{background:{color:'transparent'},textColor:'#8795a0',fontSize:13},grid:{vertLines:{color:'#10181d'},horzLines:{color:'#10181d'}},timeScale:{timeVisible:true,secondsVisible:false,borderColor:'#1b252c'},rightPriceScale:{borderColor:'#1b252c'},autoSize:true};
+const LW={layout:{background:{color:'transparent'},textColor:'#7d868e',fontSize:13},grid:{vertLines:{color:'#12161a'},horzLines:{color:'#12161a'}},timeScale:{timeVisible:true,secondsVisible:false,borderColor:'#1c2127'},rightPriceScale:{borderColor:'#1c2127'},autoSize:true};
 function buildSel(){for(const a in SY){const b=E('button',a===cur?'on':'',a);b.onclick=()=>{cur=a;[...$('#selS').children].forEach(x=>x.classList.toggle('on',x===b));loadCandles()};$('#selS').append(b)}
  ['1m','5m','15m','1h','4h','1d'].forEach(i=>{const b=E('button',i===intv?'on':'',i);b.onclick=()=>{intv=i;[...$('#selI').children].forEach(x=>x.classList.toggle('on',x===b));loadCandles()};$('#selI').append(b)})}
-async function loadCandles(){if(!candChart){candChart=LightweightCharts.createChart($('#cc'),LW);candS=candChart.addCandlestickSeries({upColor:'#5fe3a1',downColor:'#ff5a5f',borderVisible:false,wickUpColor:'#5fe3a1',wickDownColor:'#ff5a5f'})}
+async function loadCandles(){if(!candChart){candChart=LightweightCharts.createChart($('#cc'),LW);candS=candChart.addCandlestickSeries({upColor:'#6ee7a8',downColor:'#ff4d6d',borderVisible:false,wickUpColor:'#6ee7a8',wickDownColor:'#ff4d6d'})}
  if(candWs){candWs.onclose=null;candWs.close()}
  try{const k=await fetch(`https://api.binance.com/api/v3/klines?symbol=${SY[cur]}&interval=${intv}&limit=300`).then(r=>r.json());candS.setData(k.map(c=>({time:c[0]/1000,open:+c[1],high:+c[2],low:+c[3],close:+c[4]})))}catch(e){}
  candWs=new WebSocket(`wss://stream.binance.com:9443/ws/${SY[cur].toLowerCase()}@kline_${intv}`);
  candWs.onmessage=m=>{const k=JSON.parse(m.data).k;candS.update({time:k.t/1000,open:+k.o,high:+k.h,low:+k.l,close:+k.c})};candWs.onclose=()=>setTimeout(loadCandles,3000)}
+
 /* COMPARAISON */
 let nChart;const nS={};
-async function loadNorm(){nChart=LightweightCharts.createChart($('#cn'),LW);const col={BTC:'#ffc857',ETH:'#5ec8ff',SOL:'#5fe3a1'},t0=Date.UTC(2026,11,1);
- for(const a in SY){try{const k=await fetch(`https://api.binance.com/api/v3/klines?symbol=${SY[a]}&interval=1h&startTime=${t0}&limit=1000`).then(r=>r.json()),base=+k[0][1];
+async function loadNorm(){nChart=LightweightCharts.createChart($('#cn'),LW);const col={BTC:'#f2f2f2',ETH:'#a78bfa',SOL:'#34d399'},t0=Date.UTC(2026,11,1);
+ for(const a in SY){try{const k=await fetch(`https://api.binance.com/api/v3/klines?symbol=${SY[a]}&interval=1h&startTime=${t0}&limit=1000`).then(r=>r.json()),b=+k[0][1];
   const s=nChart.addLineSeries({color:col[a],lineWidth:3,title:a,priceFormat:{type:'custom',formatter:v=>(v>0?'+':'')+v.toFixed(1)+' %'}});
-  s.setData(k.map(c=>({time:c[0]/1000,value:(+c[4]/base-1)*100})));nS[a]={s,base,t:k[k.length-1][0]/1000}}catch(e){}}
+  s.setData(k.map(c=>({time:c[0]/1000,value:(+c[4]/b-1)*100})));nS[a]={s,base:b,t:k[k.length-1][0]/1000}}catch(e){}}
  setInterval(()=>{for(const a in nS)if(px[a])nS[a].s.update({time:nS[a].t,value:(px[a]/nS[a].base-1)*100})},1000)}
 /* FUNDING */
-async function funding(){try{const rows=[];for(const a in SY){const d=await fetch('https://fapi.binance.com/fapi/v1/premiumIndex?symbol='+SY[a]).then(r=>r.json()),f=+d.lastFundingRate*100;rows.push(`<tr><td><b>${a}</b></td><td class="${f>=0?'up':'dn'}">${f>0?'+':''}${fmt(f,4)} %</td><td>${f>=0?'Acheteurs paient les vendeurs':'Vendeurs paient les acheteurs'}</td><td>${fmt(d.markPrice)} $</td></tr>`)}
- $('#fund').innerHTML='<tr><th>Actif</th><th>Taux / 8 h</th><th>Sens</th><th>Prix du contrat</th></tr>'+rows.join('')}catch(e){}}
+async function funding(){try{const rows=[];for(const a in SY){const d=await fetch('https://fapi.binance.com/fapi/v1/premiumIndex?symbol='+SY[a]).then(r=>r.json()),f=+d.lastFundingRate*100;fund[a]=f;rows.push(`<tr><td><b>${a}</b></td><td class="${f>=0?'up':'dn'}">${f>0?'+':''}${fmt(f,4)} %</td><td>${f>=0?'Acheteurs paient les vendeurs':'Vendeurs paient les acheteurs'}</td><td>${fmt(d.markPrice)} $</td></tr>`)}
+ $('#fund').innerHTML='<tr><th>Actif</th><th>Taux / 8 h</th><th>Sens</th><th>Prix du contrat</th></tr>'+rows.join('');
+ $('#mFund').innerHTML=Object.keys(fund).map(a=>`<div class="row"><b>${a}</b><span class="${fund[a]>=0?'up':'dn'}">${fund[a]>0?'+':''}${fmt(fund[a],4)} %</span></div>`).join('')}catch(e){}}
 /* LIQUIDATIONS */
-let liqL=0,liqS=0;const LIQ=[];
-const liqHTML=x=>`<div><span class="${x.long?'dn':'up'}">${x.long?'LONG liq.':'SHORT liq.'}</span> ${x.s} <b>$${fmt(x.n,0)}</b> <span class="mu">@ ${fmt(x.p)}</span></div>`;
+const LIQ=[];
+const liqHTML=x=>`<div class="row"><span class="${x.long?'dn':'up'}">${x.long?'LONG':'SHORT'} ${x.s}</span><b>$${fmt(x.n,0)}</b></div>`;
+const liqFull=x=>`<div><span class="${x.long?'dn':'up'}">${x.long?'LONG liq.':'SHORT liq.'}</span> ${x.s} <b>$${fmt(x.n,0)}</b> <span class="mu">@ ${fmt(x.p)}</span></div>`;
 function wsLiq(){const ws=new WebSocket('wss://fstream.binance.com/ws/!forceOrder@arr');
  ws.onopen=()=>$('#d_liq').className='dot ok';ws.onclose=()=>{$('#d_liq').className='dot ko';setTimeout(wsLiq,4000)};
  ws.onmessage=m=>{const o=JSON.parse(m.data).o,n=+o.q*+o.ap;if(n<CFG.LIQ_MIN)return;const long=o.S==='SELL';long?liqL+=n:liqS+=n;
   LIQ.unshift({long,s:o.s.replace('USDT',''),n,p:+o.ap});if(LIQ.length>80)LIQ.pop();
-  $('#mLiq').innerHTML=LIQ.slice(0,6).map(liqHTML).join('');$('#liqF').innerHTML=LIQ.map(liqHTML).join('');$('#liqtot').textContent=`${fmt((liqL+liqS)/1e6,1)} M$`;
+  $('#mLiq').innerHTML=LIQ.slice(0,8).map(liqHTML).join('');$('#liqF').innerHTML=LIQ.map(liqFull).join('');$('#liqtot').textContent=`${fmt((liqL+liqS)/1e6,1)} M$`;
+  const tt=liqL+liqS;$('#lsL').style.width=(liqL/tt*100)+'%';$('#lsS').style.width=(liqS/tt*100)+'%';
   if(n>=500000)toast(`💥 Grosse liquidation : ${long?'LONG':'SHORT'} ${o.s.replace('USDT','')} $${fmt(n,0)}`)}}
 /* BALEINES */
-const WH=[];const whHTML=x=>`<div>${x.sat?'<span class="tag h">SATOSHI</span>':''}<b>${fmt(x.t,0)} BTC</b> <span class="mu">≈ $${x.usd?fmt(x.usd,0):'—'}</span> <a target="_blank" rel="noopener" href="https://mempool.space/tx/${x.h}">voir</a></div>`;
+const WH=[];const whHTML=x=>`<div class="row"><span>${x.sat?'<span class="tag h">SATOSHI</span>':''}<b>${fmt(x.t,0)} BTC</b></span><span class="mu">$${x.usd?fmt(x.usd/1e6,1)+' M':'—'}</span></div>`;
+const whFull=x=>`<div>${x.sat?'<span class="tag h">SATOSHI</span>':''}<b>${fmt(x.t,0)} BTC</b> <span class="mu">≈ $${x.usd?fmt(x.usd,0):'—'}</span> <a target="_blank" rel="noopener" href="https://mempool.space/tx/${x.h}">voir</a></div>`;
 function wsChain(){const ws=new WebSocket('wss://ws.blockchain.info/inv');
  ws.onopen=()=>{$('#d_wh').className='dot ok';ws.send(JSON.stringify({op:'unconfirmed_sub'}));CFG.SATOSHI.forEach(a=>ws.send(JSON.stringify({op:'addr_sub',addr:a})))};
  ws.onclose=()=>{$('#d_wh').className='dot ko';setTimeout(wsChain,4000)};
  ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.op!=='utx')return;const x=d.x,tot=x.out.reduce((s,o)=>s+o.value,0)/1e8,sat=x.inputs.some(i=>i.prev_out&&CFG.SATOSHI.includes(i.prev_out.addr));
-  if(tot<CFG.WHALE_BTC&&!sat)return;WH.unshift({t:tot,sat,h:x.hash,usd:px.BTC?tot*px.BTC:0});if(WH.length>60)WH.pop();
-  $('#mWh').innerHTML=WH.slice(0,5).map(whHTML).join('');$('#whF').innerHTML=WH.map(whHTML).join('');
-  if(sat){nodeEls.whales.classList.add('al');beep();toast('🚨 ALERTE SATOSHI : une adresse de l\'époque de Satoshi bouge ! '+fmt(tot,2)+' BTC')}
+  if(tot<CFG.WHALE_BTC&&!sat)return;whN++;WH.unshift({t:tot,sat,h:x.hash,usd:px.BTC?tot*px.BTC:0});if(WH.length>60)WH.pop();
+  $('#mWh').innerHTML=WH.slice(0,6).map(whHTML).join('');$('#whF').innerHTML=WH.map(whFull).join('');
+  if(sat){$('#tile_whales').classList.add('al');beep();toast('🚨 ALERTE SATOSHI : une adresse de l\'époque de Satoshi bouge ! '+fmt(tot,2)+' BTC')}
   else if(tot>=2000)toast(`🐋 Baleine : ${fmt(tot,0)} BTC (≈ $${fmt(tot*(px.BTC||0),0)})`)}}
 /* X */
 let xDone=false;function xlist(){if(xDone)return;xDone=true;const s=document.createElement('script');s.src='https://platform.twitter.com/widgets.js';s.async=true;s.onload=()=>{$('#xl').innerHTML='';twttr.widgets.createTimeline({sourceType:'list',url:CFG.X_LIST_URL},$('#xl'),{theme:'dark',chrome:'transparent noheader nofooter noborders',height:640})};document.body.append(s)}
@@ -202,15 +253,17 @@ let xDone=false;function xlist(){if(xDone)return;xDone=true;const s=document.cre
 const Q={Quantique:'bitcoin quantum computer',Fed:'Federal Reserve rates',IA:'OpenAI Anthropic Nvidia',Crypto:'bitcoin ether solana',Trump:'Trump bitcoin',Musk:'Elon Musk'};
 const HOT=/quantum|quantique|hike|hausse|crash|liquidat|ban|hack|sec |fed |emergency|record/i;let newsAll=[],nf='Tout',evf='Tout';
 async function news(){for(const k in Q){try{const u='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://news.google.com/rss/search?q='+encodeURIComponent(Q[k]+' when:1d')+'&hl=en-US&gl=US&ceid=US:en'),j=await fetch(u).then(r=>r.json());(j.items||[]).slice(0,8).forEach(i=>{if(!newsAll.some(x=>x.link===i.link))newsAll.push({k,t:i.title,link:i.link,d:new Date(i.pubDate.replace(' ','T')+'Z')})})}catch(e){}}
- newsAll.sort((a,b)=>b.d-a.d);newsAll=newsAll.slice(0,150);window.__news=newsAll[0]?'DERNIÈRE INFO : '+newsAll[0].t.slice(0,90):'';renderNews()}
+ newsAll.sort((a,b)=>b.d-a.d);newsAll=newsAll.slice(0,150);newsN=newsAll.length;window.__news=newsAll[0]?'DERNIÈRE INFO : '+newsAll[0].t.slice(0,90):'';renderNews()}
 function renderNews(){const f=$('#nwf');f.innerHTML='';['Tout',...Object.keys(Q)].forEach(k=>{const b=E('button',k===nf?'on':'',k);b.onclick=()=>{nf=k;renderNews()};f.append(b)});
  $('#nw').innerHTML=newsAll.filter(n=>nf==='Tout'||n.k===nf).map(n=>`<div><span class="tag ${HOT.test(n.t)?'h':''}">${n.k}</span><span class="mu">${n.d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span> <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.t)}</a></div>`).join('')||'<div class="mu">Le fil par mots-clés est en cours de branchement (source indisponible pour l\'instant). Les infos vérifiées par Claude sont à droite.</div>'}
+const SHORT=n=>({'Bitcoin':'BTC','Ether':'ETH','Solana':'SOL','S&P 500':'S&P','Or':'OR'}[n]||n.split(' ')[0].toUpperCase());
 /* ANALYSES */
 async function ana(){try{Object.assign(A,await fetch('analyses.json?'+Date.now()).then(r=>r.json()))}catch(e){$('#headline').textContent='analyses.json indisponible';return}
- $('#headline').innerHTML=esc(A.resume.headline)+`<div class="mu" style="font-size:13px;margin-top:6px">${esc(A.resume.maj)}</div>`;
+ $('#headline').innerHTML=esc(A.resume.headline)+`<small>${esc(A.resume.maj)}</small>`;
  const dom=A.scenarios_actifs.map(g=>({g,s:[...g.scenarios].sort((a,b)=>b.proba-a.proba)[0]}));
- $('#domL').innerHTML=dom.map(({g,s})=>`<div style="padding:6px 0;border-bottom:1px dashed var(--ln);cursor:pointer" onclick="openOv('scn')"><b class="cy">${esc(g.actif)}</b> <span class="am">${s.proba} %</span><br>${esc(s.nom)}</div>`).join('');
- const nx=A.agenda[0];$('#mAg').innerHTML=nx?`<b style="color:var(--fg)">${esc(nx.date)}</b><br>${esc(nx.evenement)}`:'';$('#mAg').style.cursor='pointer';$('#mAg').onclick=()=>openOv('agenda');
+ $('#domL').innerHTML=dom.map(({g,s})=>`<div class="scr"><div class="a"><b>${esc(SHORT(g.actif))}</b><em>${esc(s.nom)}</em><s>${s.proba} %</s></div><div class="bb"><i style="width:${s.proba}%"></i></div></div>`).join('');
+ $('#indL').innerHTML=A.indicateurs.map(i=>`<div class="row"><span class="mu">${esc(i.indicateur)}</span><b>${fmt(i.valeur,i.valeur%1?2:0)} ${esc(i.unite)}</b></div>`).join('');
+ $('#mAg').innerHTML=A.agenda.slice(0,3).map(a=>`<div class="row" style="display:block"><b class="am">${esc(a.date)}</b><br><span style="color:var(--fg)">${esc(a.evenement)}</span></div>`).join('');
  $('#scn').innerHTML=A.scenarios_actifs.map(g=>`<div class="card"><h3 class="cy" style="margin-bottom:6px">${esc(g.actif)}</h3>`+g.scenarios.map(s=>`<div class="scn"><div><div class="pc">${s.proba} %</div><div class="bar"><i style="width:${s.proba}%"></i></div></div><div><b>${esc(s.nom)}</b><br>${esc(s.description)}<div class="mu" style="margin-top:4px">✔ Confirmé si : ${esc(s.confirme_si)}<br>✘ Invalidé si : ${esc(s.invalide_si)}</div></div></div>`).join('')+'</div>').join('');
  $('#agL').innerHTML=A.agenda.map(a=>`<div class="card ag" onclick="this.classList.toggle('open')"><span class="am">${esc(a.date)}</span> &nbsp; <b>${esc(a.evenement)}</b><div class="more"><dl><dt>POURQUOI C'EST IMPORTANT</dt><dd>${esc(a.quoi||a.pourquoi)}</dd><dt class="up">SI C'EST FAVORABLE</dt><dd>${esc(a.si_haut||'—')}</dd><dt class="dn">SI C'EST DÉFAVORABLE</dt><dd>${esc(a.si_bas||'—')}</dd></dl></div></div>`).join('');
  $('#pf').innerHTML='<tr><th>Actif</th><th>Mise €</th><th>Règle</th></tr>'+A.portefeuille.map(p=>`<tr><td><b>${esc(p.actif)}</b></td><td>${p.montant_initial_eur}</td><td class="mu">${esc(p.regle)}</td></tr>`).join('');
@@ -223,14 +276,26 @@ function ana2(){[...$('#evf').children].forEach(b=>b.classList.toggle('on',b.tex
 /* GLOSSAIRE */
 const GL=[['Levier (x4)','On emprunte pour multiplier sa position. Avec 500 € à x4, on contrôle 2 000 €. Une baisse de 10 % fait perdre 40 % de la mise ; à −25 % la position est liquidée : 500 € perdus.'],['Liquidation','Fermeture forcée d\'une position à levier quand la perte atteint la mise. Une cascade de liquidations aggrave la baisse : les ventes forcées font baisser le prix, ce qui en liquide d\'autres.'],['Funding','Paiement périodique (toutes les 8 h) entre acheteurs et vendeurs d\'un contrat perpétuel, pour garder son prix proche du vrai prix. Positif : les acheteurs paient. Exemple : +0,01 % par 8 h sur 10 000 $ = 1 $ payé. Très négatif : marché très vendeur, risque de rebond violent (short squeeze).'],['Open interest','Montant total des positions à levier encore ouvertes. Une baisse brutale pendant une chute = positions fermées de force.'],['ETF bitcoin','Fonds coté qui détient du vrai BTC. Les entrées/sorties quotidiennes mesurent l\'appétit des gros investisseurs.'],['Indice peur & avidité','Note de 0 à 100 de l\'humeur du marché crypto. À 2, la peur est extrême : souvent proche d\'un creux, mais pas un signal d\'achat à lui seul.'],['VIX','Indice de peur de la bourse US : volatilité attendue du S&P 500 sur 30 jours. 21,8 = tension modérée.'],['Taux à 10 ans US','Rendement des obligations d\'État à 10 ans (5,02 %). Quand il monte, les actifs risqués paraissent moins attractifs.'],['Dot plot','Graphique où chaque membre de la Fed indique où il voit les taux dans l\'avenir.'],['CPI','Indice des prix à la consommation : mesure l\'inflation. Publié le 10 déc. pour novembre.'],['8-K','Formulaire qu\'une société cotée aux États-Unis dépose à la SEC pour annoncer un événement important (prêt, rachat…).'],['Post-quantique','Cryptographie capable de résister à un ordinateur quantique, qui pourrait casser les signatures actuelles. La peur de ce risque pèse sur le BTC.'],['Support / résistance','Niveaux de prix où la baisse s\'est déjà arrêtée (support, ex. 41 666 $) ou la hausse a déjà buté (résistance).'],['Baleine','Détenteur d\'un très gros montant. Ses mouvements (ex. 500 BTC ≈ 22 M$) peuvent annoncer une vente.']];
 $('#gl').innerHTML=GL.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('');
+
+/* TUILES (résumé vivant de chaque module) */
+function tiles(){const T=(k,v)=>{const e=$('#t_'+k);if(e)e.innerHTML=v},pc=a=>base[a]&&px[a]?(px[a]/base[a]-1)*100:null,f=v=>v==null?'—':(v>0?'+':'')+fmt(v,1);
+ T('candles',px.BTC?'BTC $'+fmt(px.BTC,0):'—');
+ T('compare',`B ${f(pc('BTC'))} E ${f(pc('ETH'))} S ${f(pc('SOL'))} %`);
+ T('liq',(liqL+liqS)?fmt((liqL+liqS)/1e6,1)+' M$ session':'en attente');
+ T('whales',whN?whN+' vues · '+fmt(WH[0].t,0)+' BTC':'en attente');
+ T('funding',fund.BTC!=null?'BTC '+(fund.BTC>0?'+':'')+fmt(fund.BTC,4)+' %':'—');
+ T('x','15 comptes · ouvrir');
+ T('news',newsN?newsN+' infos':'infos Claude');
+ if(A.scenarios_actifs){const g=A.scenarios_actifs[0],s=[...g.scenarios].sort((a,b)=>b.proba-a.proba)[0];T('scn',esc(g.actif)+' '+s.proba+' %');T('agenda',esc(A.agenda[0].date));T('pf','1 000 € fictif');T('acad',esc(A.resume.concept_titre))}}
+setInterval(()=>{tiles();accent()},1000);
 /* OVERLAY */
-const TITLES={candles:'Bougies en direct',compare:'BTC · ETH · SOL depuis le 1er déc.',liq:'Liquidations en direct',whales:'Baleines BTC & alerte Satoshi',funding:'Funding',x:'Fil X',news:'Infos',scn:'Scénarios par actif',agenda:'Agenda',pf:'Portefeuille fictif & journal',acad:'Académie'};
+const TITLES={hub:'Tout le radar',candles:'Bougies en direct',compare:'BTC · ETH · SOL depuis le 1er déc.',liq:'Liquidations en direct',whales:'Baleines BTC & alerte Satoshi',funding:'Funding',x:'Fil X',news:'Infos',scn:'Scénarios par actif',agenda:'Agenda',pf:'Portefeuille fictif & journal',acad:'Académie'};
 const inited={};
 function openOv(k){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s_'+k));$('#ovt').textContent=TITLES[k];$('#ov').classList.add('on');$('#ov').scrollTop=0;document.body.style.overflow='hidden';
  if(k==='candles'&&!inited.c){inited.c=1;buildSel();loadCandles()}
  if(k==='compare'&&!inited.n){inited.n=1;loadNorm()}
- if(k==='funding')funding();if(k==='x')xlist();if(k==='whales')nodeEls.whales.classList.remove('al')}
+ if(k==='funding')funding();if(k==='x')xlist();if(k==='whales')$('#tile_whales').classList.remove('al')}
 function closeOv(){$('#ov').classList.remove('on');document.body.style.overflow=''}
 $('#ovx').onclick=closeOv;addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-initOrb();requestAnimationFrame(frame);wsPrices();wsLiq();wsChain();news();setInterval(news,300000);ana();setInterval(ana,600000);
+initOrb();requestAnimationFrame(frame);wsPrices();wsLiq();wsChain();baseLoad();funding();setInterval(funding,60000);news();setInterval(news,300000);ana();setInterval(ana,600000);
 </script></body></html>
