@@ -32,11 +32,12 @@ h1,h2,h3{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.1
 .node{position:absolute;top:2px;width:9px;height:9px;border-radius:50%;border:1px solid var(--ac);background:#020203;box-shadow:0 0 10px var(--ac)}
 #left .node{right:-30px}#right .node{left:-30px}
 .node:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--ac)}
-.coin{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:3px 0}
-.coin .s b{font:600 14px 'Chakra Petch';letter-spacing:.18em;display:block}
+.coin{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:7px 0}
+.coin .s b{font:600 16px 'Chakra Petch';letter-spacing:.18em;display:block}
 .coin .s span{font-size:12px}
-.coin canvas{width:100%;height:28px;display:block}
-.coin .v{font:600 clamp(17px,2.3vh,23px) 'Chakra Petch';text-align:right;letter-spacing:.02em;transition:text-shadow .4s}
+.coin canvas{width:100%;height:42px;display:block}
+.nw{padding:5px 0;font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nw .tag{padding:0}
+.coin .v{font:600 clamp(21px,3.1vh,32px) 'Chakra Petch';text-align:right;letter-spacing:.02em;transition:text-shadow .4s}
 .coin .v.fu{text-shadow:0 0 14px var(--up)}.coin .v.fd{text-shadow:0 0 14px var(--dn)}
 .rg{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--mu);margin-top:-1px}
 .rg .t{flex:1;height:1px;background:var(--dim);position:relative}.rg .t i{position:absolute;top:-3px;width:1px;height:7px;background:var(--fg);box-shadow:0 0 6px var(--fg)}
@@ -60,7 +61,6 @@ h1,h2,h3{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.1
 #hud2{position:absolute;right:18px;top:14px;text-align:right;font-size:10px;letter-spacing:.2em;color:var(--mu);pointer-events:none;line-height:1.8}
 #hud2 b{color:var(--fg);font-weight:500}
 #cta{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 10px 'Chakra Petch';letter-spacing:.4em;color:var(--mu);pointer-events:none;opacity:.8}
-#core:hover #cta{color:var(--ac)}
 #foot{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,2.2fr) repeat(5,minmax(0,1fr));align-items:end;padding:10px 24px 14px;gap:0}
 #foot>div{padding:0 18px;position:relative}
 #foot>div+div:before{content:"";position:absolute;left:0;bottom:2px;height:70%;width:1px;background:linear-gradient(0deg,var(--dim),transparent)}
@@ -104,7 +104,7 @@ dt{color:var(--ac);margin-top:16px;font-weight:500}dd{color:var(--fg);max-width:
 .toast{background:rgba(2,2,3,.92);border-left:2px solid var(--ac);padding:10px 14px;font-size:13.5px;box-shadow:-8px 0 24px -10px var(--ac)}
 .hint{color:var(--mu);font-size:13px;margin-top:8px}
 .chip{color:var(--ac);text-decoration:none;font-size:16px;letter-spacing:.12em;display:inline-block;margin-bottom:16px;border-bottom:1px solid var(--ac);padding-bottom:3px}
-@media(max-height:820px) and (min-width:981px){#left [data-k=cmp]{display:none}.coin canvas{height:22px}}
+@media(max-height:820px) and (min-width:981px){#left [data-k=cmp]{display:none}.coin canvas{height:30px}}
 @media(max-width:980px){body{overflow:auto}#app{height:auto}#stage{grid-template-columns:1fr}#core{order:-1;width:100%;height:auto;max-width:none}.side{padding:14px 20px!important;overflow:visible}.node{display:none}#foot{grid-template-columns:1fr 1fr}#headline{grid-column:1/-1;margin-bottom:12px}}
 </style></head><body>
 <div id="app">
@@ -114,7 +114,7 @@ dt{color:var(--ac);margin-top:16px;font-weight:500}dd{color:var(--fg);max-width:
 <main id="stage"><canvas id="fx"></canvas>
  <aside class="side" id="left">
   <section class="blk" data-o="candles" data-k="coins"><i class="node"></i><div class="lb"><em>01</em>Marché en direct<b>24 h</b></div><div id="coins"></div></section>
-  <section class="blk" data-o="scn" data-k="scn"><i class="node"></i><div class="lb"><em>02</em>Scénarios dominants</div><div id="domL"></div></section>
+  <section class="blk" data-o="news" data-k="news"><i class="node"></i><div class="lb"><em>02</em>À la une</div><div id="newsL"></div></section>
   <section class="blk" data-o="compare" data-k="cmp"><i class="node"></i><div class="lb"><em>03</em>Depuis le 1er déc.</div><div id="cmpL"></div></section>
  </aside>
  <section id="core"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
@@ -199,7 +199,7 @@ function frame(t){requestAnimationFrame(frame);if(!SW)return;const dt=Math.min((
  for(const q of NQ){g.fillStyle=hs(hue+40,80,80,.6);g.fillRect(q[0]-1,q[1]-1,2,2)}
  /* --- filaments : chaque donnée est reliée au noyau --- */
  for(const a of AN){const side=a.L?1:-1,u=Math.max(0,Math.min(1,(a.y-C.y)/C.h)),ang=a.L?Math.PI+(u-.5)*1.5:-(u-.5)*1.5,tx=cx+Math.cos(ang)*R*1.02,ty=dY+Math.sin(ang)*R*tilt*1.02,dist=Math.abs(tx-a.x);
-  const hot=hover===a.k||hover==='core',cHue=a.k==='coins'?(ch.BTC>=0?150:345):a.k==='liq'?(liqL>liqS?345:150):hue;
+  const hot=hover===a.k,cHue=a.k==='coins'?(ch.BTC>=0?150:345):a.k==='liq'?(liqL>liqS?345:150):hue;
   for(let s=0;s<6;s++){const o=(s-2.5),w1=Math.sin(t/1300+a.ph+s)*14,w2=Math.cos(t/1700+a.ph+s*1.7)*18,
    p0=[a.x,a.y],p1=[a.x+side*Math.max(dist*.5,C.s*.22),a.y+o*6+w1],p2=[tx-side*Math.max(dist*.25,C.s*.08),ty+o*10+w2],p3=[tx+o*2,ty+o*2];
    g.beginPath();g.moveTo(...p0);g.bezierCurveTo(...p1,...p2,...p3);
@@ -304,7 +304,8 @@ const SHORT=n=>({'Bitcoin':'BTC','Ether':'ETH','Solana':'SOL','S&P 500':'S&P','O
 const KL={'Indice peur & avidité crypto':'Peur & avidité','Liquidations sur 24 h':'Liquidations 24 h','Flux ETF bitcoin, 3 déc.':'Flux ETF BTC (3 déc.)','Flux ETF bitcoin, novembre':'Flux ETF BTC (nov.)',"Perte moyenne des acheteurs d'ETF":'Perte moy. acheteurs ETF','Capitalisation crypto totale':'Capitalisation crypto'};
 async function ana(){try{Object.assign(A,await fetch('analyses.json?'+Date.now()).then(r=>r.json()))}catch(e){$('#headline').textContent='Analyses indisponibles pour le moment.';return}
  $('#headline').innerHTML=esc(A.resume.headline)+`<small>${esc(A.resume.maj)} · clique sur le noyau pour tout ouvrir</small>`;
- $('#domL').innerHTML=A.scenarios_actifs.map(g=>{const s=[...g.scenarios].sort((a,b)=>b.proba-a.proba)[0];return`<div class="sc"><b>${esc(SHORT(g.actif))}</b><span>${esc(s.nom)}</span><s>${s.proba} %</s><i style="--w:${s.proba}%"></i></div>`}).join('');
+ $('#newsL').innerHTML=A.evenements.slice(0,3).map(e=>`<div class="nw"><span class="tag">${esc(e.theme)}</span>${esc(e.titre)}</div>`).join('');
+ if(!LIQ.length&&A.indicateurs[1])$('#mLiq').innerHTML=`<div class="big">${fmt(A.indicateurs[1].valeur,2)} <span class="mu" style="font-size:.55em">${esc(A.indicateurs[1].unite)}</span></div><div class="mu" style="margin-top:4px">liquidés sur 24 h (relevé). Le flux en direct s'affiche ici dès qu'une liquidation dépasse 10 000 $.</div>`;
  const ks=[...$('#foot').querySelectorAll('.kpi')];A.indicateurs.slice(0,5).forEach((i,n)=>{if(ks[n])ks[n].innerHTML=`<div class="l">${esc(KL[i.indicateur]||i.indicateur)}</div><div class="n ${i.valeur<0?'dn':''}">${fmt(i.valeur,i.valeur%1?2:0)} <span class="mu" style="font-size:.6em">${esc(i.unite)}</span></div>`});
  $('#mAg').innerHTML=A.agenda.slice(0,3).map(a=>`<div class="ag"><b>${esc(a.date)}</b><span style="color:var(--fg)">${esc(a.evenement)}</span></div>`).join('');
  $('#scn').innerHTML=A.scenarios_actifs.map(g=>`<div class="card"><h3 class="cy" style="margin-bottom:6px;font-size:14px">${esc(g.actif)}</h3>`+g.scenarios.map(s=>`<div class="scn"><div><div class="pc">${s.proba} %</div><div class="bar"><i style="width:${s.proba}%"></i></div></div><div><b>${esc(s.nom)}</b><br>${esc(s.description)}<div class="mu" style="margin-top:4px">✔ Confirmé si : ${esc(s.confirme_si)}<br>✘ Invalidé si : ${esc(s.invalide_si)}</div></div></div>`).join('')+'</div>').join('');
