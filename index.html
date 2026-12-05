@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
-:root{--fg:#e6e8ee;--mu:#6f7680;--dim:#3a3f47;--ln:#16191e;--up:#45f0a0;--dn:#ff3d6e;--ac:hsl(320 90% 66%);--am:var(--ac);--cy:var(--ac)}
+:root{--fg:#e6e8ee;--mu:#6f7680;--dim:#3a3f47;--ln:#16191e;--up:#45f0a0;--dn:#ff3d6e;--ac:hsl(272 90% 72%);--am:var(--ac);--cy:var(--ac)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#020203}
 body{color:var(--fg);font:400 13px/1.45 'IBM Plex Mono',monospace;overflow:hidden}
@@ -14,6 +14,14 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.
 #top{display:flex;align-items:center;gap:18px;padding:9px 22px 7px}
 #logo{font-size:15px;letter-spacing:.32em}#logo.gl{text-shadow:-2px 0 var(--ac),2px 0 var(--up)}
 #logo span{color:var(--ac)}
+#mkts{display:flex;gap:26px;margin-left:44px;font:500 10.5px 'IBM Plex Mono';letter-spacing:.1em;color:var(--mu)}
+.mk{display:grid;grid-template-columns:auto auto;gap:1px 8px;align-items:center}.mk b{font:600 11px 'Space Grotesk';letter-spacing:.18em;color:#c9ccd3}.mk i{width:6px;height:6px;border-radius:50%;background:#2b2f36}.mk.on i{background:var(--up);box-shadow:0 0 8px var(--up)}.mk.on b{color:#fff}
+.mk span{grid-column:1/-1;font-size:9.5px}.mk .pb{grid-column:1/-1;height:1px;background:var(--dim);width:92px}.mk .pb u{display:block;height:100%;background:var(--up);box-shadow:0 0 6px var(--up)}
+.glow{color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--ac) 70%,transparent),0 0 2px rgba(255,255,255,.6)}.glow.dn{color:#ff6b8f;text-shadow:0 0 18px rgba(255,61,110,.6)}.glow.up{color:#7dffc0;text-shadow:0 0 18px rgba(69,240,160,.55)}
+.mv{display:grid;grid-template-columns:60px 1fr 66px;gap:8px;align-items:center;padding:1.5px 0;font-size:12px}.mv b{font:600 12.5px 'Space Grotesk';letter-spacing:.04em}.mv .br{height:3px;background:rgba(255,255,255,.04)}.mv .br i{display:block;height:100%;background:currentColor;box-shadow:0 0 8px currentColor}.mv s{text-decoration:none;text-align:right;font-variant-numeric:tabular-nums}
+.mvh{font:500 9.5px 'IBM Plex Mono';letter-spacing:.16em;color:var(--mu);margin:4px 0 1px}
+.pfr{display:grid;grid-template-columns:1fr 70px 62px;gap:8px;padding:2px 0;font-size:12px;align-items:baseline}.pfr b{font:600 12.5px 'Space Grotesk'}.pfr span{text-align:right;font-variant-numeric:tabular-nums}
+#pfsp{width:100%;height:26px;display:block;margin:2px 0 4px}
 .st{margin-left:auto;display:flex;gap:18px;color:var(--mu);font-size:11px;letter-spacing:.12em;align-items:center}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#333;margin-right:6px}.dot.ok{background:var(--up);box-shadow:0 0 8px var(--up)}.dot.ko{background:var(--dn)}
 .tick{overflow:hidden;white-space:nowrap;padding:3px 0 5px;color:var(--mu);font-size:11px;letter-spacing:.06em;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -50,7 +58,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.
 .sc i{grid-column:2/4;height:1px;background:var(--ln);margin-top:-2px;position:relative}.sc i:after{content:"";position:absolute;left:0;top:0;height:1px;width:var(--w);background:var(--ac);box-shadow:0 0 6px var(--ac)}
 .big{font:600 clamp(20px,3vh,30px) 'Space Grotesk';letter-spacing:.02em;line-height:1.1}
 .lsb{display:flex;height:2px;margin:6px 0 5px;background:var(--dim)}.lsb i{display:block;height:100%;transition:width .5s}
-.tot{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.tot .big{font:600 clamp(24px,3.6vh,36px) 'Space Grotesk';letter-spacing:-.01em}.tot span{font-size:11px;color:var(--mu);letter-spacing:.08em}
+.tot{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.tot .big{font:600 clamp(26px,3.9vh,40px) 'Space Grotesk';letter-spacing:-.01em}.tot span{font-size:11px;color:var(--mu);letter-spacing:.08em}
 .lq{display:grid;grid-template-columns:52px 46px 1fr 78px;gap:8px;align-items:center;padding:2px 0;font-size:12px}
 .lq .sd{font:600 9.5px 'IBM Plex Mono';letter-spacing:.12em}.lq .cn{font:600 12.5px 'Space Grotesk';letter-spacing:.06em}
 .lq .br{height:3px;background:rgba(255,255,255,.04)}.lq .br i{display:block;height:100%;box-shadow:0 0 8px currentColor}.lq .am_{text-align:right;font-variant-numeric:tabular-nums}
@@ -81,7 +89,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.
 #headline{font-size:13.5px;line-height:1.5;padding-left:0!important}
 #headline small{display:block;color:var(--mu);font-size:11px;margin-top:3px;letter-spacing:.06em}
 .kpi .l{font-size:10px;color:var(--mu);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .n{font:600 clamp(17px,2.6vh,24px) 'Space Grotesk';letter-spacing:.02em}
+.kpi .n{font:600 clamp(20px,3vh,28px) 'Space Grotesk';letter-spacing:.01em}
 /* overlay */
 #ov{position:fixed;inset:0;z-index:70;background:rgba(2,2,3,.93);backdrop-filter:blur(10px);display:none;overflow-y:auto}
 #ov.on{display:block;animation:fi .25s}@keyframes fi{from{opacity:0}}
@@ -122,7 +130,7 @@ dt{color:var(--ac);margin-top:16px;font-weight:500}dd{color:var(--fg);max-width:
 @media(max-width:980px){body{overflow:auto}#app{height:auto}#stage{grid-template-columns:1fr}#core{order:-1;width:100%;height:auto;max-width:none}.side{padding:14px 20px!important;overflow:visible}.node{display:none}#foot{grid-template-columns:1fr 1fr}#headline{grid-column:1/-1;margin-bottom:12px}}
 </style></head><body>
 <div id="app">
-<div id="top"><h1 id="logo">RADAR <span>//</span> CORE</h1>
+<div id="top"><h1 id="logo">RADAR <span>//</span> CORE</h1><div id="mkts"></div>
  <div class="st"><span><i class="dot" id="d_ws"></i>PRIX</span><span><i class="dot" id="d_liq"></i>LIQUIDATIONS</span><span><i class="dot" id="d_wh"></i>CHAÎNE BTC</span><span id="clock"></span></div></div>
 <div class="tick"><div id="tk">INITIALISATION…</div></div>
 <main id="stage"><canvas id="fx"></canvas>
@@ -132,14 +140,14 @@ dt{color:var(--ac);margin-top:16px;font-weight:500}dd{color:var(--fg);max-width:
   <section class="blk" data-o="compare" data-k="cmp"><i class="node"></i><div class="lb"><em>03</em>Depuis le 1er déc.</div><div id="cmpL"></div></section>
  </aside>
  <section id="core"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
-  <div id="hud"><div class="k">BTC / USDT</div><div class="pr" id="cpr">—</div><div class="mood" id="cmood">CONNEXION…</div></div>
+  <div id="hud"><div class="k">BTC / USDT</div><div class="pr glow" id="cpr">—</div><div class="mood" id="cmood">CONNEXION…</div></div>
   <div id="hud2">FLUX<br><b id="h_flux">—</b><br>DERNIER BLOC<br><b id="h_blk">—</b><br>SATOSHI<br><b id="h_sat">SURVEILLÉ</b></div><div id="binfo"></div>
   <div id="cta">ENTRER DANS LE NOYAU</div>
  </section>
  <aside class="side" id="right">
   <section class="blk" data-o="liq" data-k="liq"><i class="node"></i><div class="lb"><em>04</em>Liquidations<b id="liqtot">0,0 M$</b></div><div class="lsb"><i id="lsL" style="background:var(--dn);width:50%"></i><i id="lsS" style="background:var(--up);width:50%"></i></div><div id="mLiq"><div class="mu">en attente du flux…</div></div></section>
-  <section class="blk" data-o="whales" data-k="wh"><i class="node"></i><div class="lb"><em>05</em>Baleines BTC<b>≥ 500 BTC</b></div><div id="mWh"><div class="mu" style="font-size:12px">Aucun transfert ≥ 500 BTC depuis l'ouverture. Je te préviens dès qu'il y en a un.</div></div></section>
-  <section class="blk" data-o="funding" data-k="fund"><i class="node"></i><div class="lb"><em>06</em>Funding / 8 h</div><div id="mFund"><div class="mu">…</div></div></section>
+  <section class="blk" data-o="candles" data-k="top"><i class="node"></i><div class="lb"><em>05</em>Top 24 h<b>Binance</b></div><div id="mTop"><div class="mu">chargement…</div></div></section>
+  <section class="blk" data-o="pf" data-k="pf"><i class="node"></i><div class="lb"><em>06</em>Portefeuille fictif<b>1 000 €</b></div><div id="mPf"><div class="mu">chargement…</div></div></section>
   <section class="blk" data-o="agenda" data-k="ag"><i class="node"></i><div class="lb"><em>07</em>À venir</div><div id="mAg" class="tl">…</div></section>
  </aside>
 </main>
@@ -245,7 +253,7 @@ function frame(t){requestAnimationFrame(frame);if(!SW)return;if(!T0)T0=t;const d
  v.fillStyle=hs(hue+35,80,80,.7);for(const q of NQ)v.fillRect(q[0]-1,q[1]-1,2,2);
  /* ---------- FILAMENTS + flux de données ---------- */
  for(const a of AN){const side=a.L?1:-1,u=Math.max(0,Math.min(1,(a.y-C.y)/C.h)),ang=a.L?Math.PI+(u-.5)*1.5:-(u-.5)*1.5,[tx,ty]=pos(1.0,ang),dist=Math.abs(tx-a.x),hot=hover===a.k,
-   cHue=a.k==='coins'?(ch.BTC>=0?150:345):a.k==='liq'?(liqL>liqS?345:150):hue;a.hue=cHue;
+   cHue=a.k==='coins'?(ch.BTC>=0?150:345):a.k==='pf'?(PFv.pct>=0?150:345):272;a.hue=cHue;
   for(let s=0;s<6;s++){const o=s-2.5,w1=Math.sin(t/1300+a.ph+s)*14,w2=Math.cos(t/1700+a.ph+s*1.7)*18,
     S=[[a.x,a.y],[a.x+side*Math.max(dist*.5,C.s*.22),a.y+o*6+w1],[tx-side*Math.max(dist*.25,C.s*.08),ty+o*10+w2],[tx+o*2,ty+o*2]];a.S[s]=S;
    const e=IN;v.beginPath();v.moveTo(...S[0]);v.bezierCurveTo(...S[1],...S[2],...S[3]);
@@ -330,7 +338,30 @@ async function loadNorm(){nChart=LightweightCharts.createChart($('#cn'),LW);cons
 async function funding(){try{const rows=[];for(const a in SY){const d=await fetch('https://fapi.binance.com/fapi/v1/premiumIndex?symbol='+SY[a]).then(r=>r.json()),f=+d.lastFundingRate*100;fund[a]=f;rows.push(`<tr><td><b>${a}</b></td><td class="${f>=0?'up':'dn'}">${sg(f,4)} %</td><td>${f>=0?'Acheteurs paient les vendeurs':'Vendeurs paient les acheteurs'}</td><td>${fmt(d.markPrice)} $</td></tr>`)}
  fire('fund',.9);$('#fund').innerHTML='<tr><th>Actif</th><th>Taux / 8 h</th><th>Sens</th><th>Prix du contrat</th></tr>'+rows.join('');
  fundRender()}catch(e){}}
-function fundRender(){const fm=Math.max(.01,...Object.values(fund).map(Math.abs));$('#mFund').innerHTML=Object.keys(fund).map(a=>{const f=fund[a],w=Math.abs(f)/fm*50;return`<div class="fd"><b>${a}</b><span class="ax ${f>=0?'up':'dn'}"><i style="${f>=0?'left:50%':'right:50%'};width:${w}%"></i></span><span class="v_ ${f>=0?'up':'dn'}">${sg(f,4)} %</span></div>`}).join('')+`<div class="mu" style="font-size:10.5px;margin-top:3px;display:flex;justify-content:space-between"><span>← vendeurs paient</span><span>acheteurs paient →</span></div>`}
+function fundRender(){if(!$("#mFund"))return;const fm=Math.max(.01,...Object.values(fund).map(Math.abs));$('#mFund').innerHTML=Object.keys(fund).map(a=>{const f=fund[a],w=Math.abs(f)/fm*50;return`<div class="fd"><b>${a}</b><span class="ax ${f>=0?'up':'dn'}"><i style="${f>=0?'left:50%':'right:50%'};width:${w}%"></i></span><span class="v_ ${f>=0?'up':'dn'}">${sg(f,4)} %</span></div>`}).join('')+`<div class="mu" style="font-size:10.5px;margin-top:3px;display:flex;justify-content:space-between"><span>← vendeurs paient</span><span>acheteurs paient →</span></div>`}
+/* TOP HAUSSES / BAISSES (paires USDT liquides) */
+const STB=/^(USDC|FDUSD|TUSD|BUSD|DAI|USDP|EUR|AEUR|USDE|PAXG|WBTC|WBETH|BFUSD|XUSD|USD1)USDT$/;
+async function movers(){try{const d=await fetch('https://api.binance.com/api/v3/ticker/24hr?type=MINI').then(r=>r.json());
+ const L=d.filter(x=>x.symbol.endsWith('USDT')&&!STB.test(x.symbol)&&!/(UP|DOWN|BULL|BEAR)USDT$/.test(x.symbol)&&+x.quoteVolume>15e6).map(x=>({s:x.symbol.replace('USDT',''),p:(+x.lastPrice/+x.openPrice-1)*100})).sort((a,b)=>b.p-a.p);
+ const up=L.slice(0,4),dn=L.slice(-4).reverse(),mx=Math.max(1,...[...up,...dn].map(x=>Math.abs(x.p))),row=x=>`<div class="mv ${x.p>=0?'up':'dn'}"><b style="color:var(--fg)">${x.s}</b><span class="br"><i style="width:${Math.abs(x.p)/mx*100}%"></i></span><s>${sg(x.p,1)} %</s></div>`;
+ $('#mTop').innerHTML=`<div class="mvh">▲ PLUS FORTES HAUSSES</div>${up.map(row).join('')}<div class="mvh">▼ PLUS FORTES BAISSES</div>${dn.map(row).join('')}`;fire('top',.9)}catch(e){$('#mTop').innerHTML='<div class="mu">Binance indisponible pour l\'instant.</div>'}}
+/* PORTEFEUILLE FICTIF EN DIRECT */
+const PFSY={Bitcoin:'BTCUSDT',Ether:'ETHUSDT',Solana:'SOLUSDT',Or:'PAXGUSDT'},PF0={},PFH=[];let PFv={pct:0,val:1000},paxg=null;
+async function pfStart(){const t0=A.portefeuille_depart?Date.parse(A.portefeuille_depart):Date.UTC(2026,11,5,13,0);for(const p of A.portefeuille||[]){const s=PFSY[p.actif];if(s&&!PF0[s]){try{const k=await fetch(`https://api.binance.com/api/v3/klines?symbol=${s}&interval=1h&startTime=${t0}&limit=1`).then(r=>r.json());PF0[s]=+k[0][1]}catch(e){}}}}
+async function paxgPoll(){try{paxg=+(await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT').then(r=>r.json())).price}catch(e){}}
+function pfRender(){if(!A.portefeuille)return;let tot=0,ini=0;const rows=A.portefeuille.map(p=>{const s=PFSY[p.actif],now=s==='PAXGUSDT'?paxg:px[(s||'').replace('USDT','')],r=s&&PF0[s]&&now?now/PF0[s]-1:0,val=p.montant_initial_eur*(1+r);tot+=val;ini+=p.montant_initial_eur;return{a:p.actif,val,r:r*100,cash:!s}});
+ PFv={val:tot,pct:(tot/ini-1)*100};PFH.push(tot);if(PFH.length>180)PFH.shift();
+ $('#mPf').innerHTML=`<div class="tot"><span class="big glow ${PFv.pct>=0?'up':'dn'}">${fmt(tot,2)} €</span><span class="${PFv.pct>=0?'up':'dn'}">${sg(PFv.pct,2)} %</span></div><canvas id="pfsp"></canvas>`+rows.map(x=>`<div class="pfr"><b>${esc(x.a)}</b><span>${fmt(x.val,0)} €</span><span class="${x.cash?'mu':x.r>=0?'up':'dn'}">${x.cash?'réserve':sg(x.r,1)+' %'}</span></div>`).join('');
+ const c=$('#pfsp');if(c&&PFH.length>1){const w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;const x=c.getContext('2d'),mn=Math.min(...PFH),mxx=Math.max(...PFH),rg=(mxx-mn)||1,col=PFv.pct>=0?'69,240,160':'255,61,110';x.beginPath();PFH.forEach((v,i)=>{const X=i/(PFH.length-1)*c.width,Y=c.height-3-(v-mn)/rg*(c.height-6);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.strokeStyle=`rgb(${col})`;x.lineWidth=2;x.shadowColor=`rgb(${col})`;x.shadowBlur=8;x.stroke()}}
+setInterval(()=>{pfRender();fire('pf',.6)},2000);
+/* HORLOGE DES MARCHÉS MONDIAUX */
+const MK=[['TOKYO','Asia/Tokyo',540,900],['LONDRES','Europe/London',480,990],['NEW YORK','America/New_York',570,960]],FMT={};
+const mkAt=(tz,d)=>{const f=FMT[tz]||(FMT[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})),p=Object.fromEntries(f.formatToParts(d).map(x=>[x.type,x.value]));return{wd:p.weekday,m:+p.hour*60+ +p.minute}};
+const isOpen=(tz,o,c,d)=>{const x=mkAt(tz,d);return x.wd!=='Sat'&&x.wd!=='Sun'&&x.m>=o&&x.m<c};
+function mkts(){const now=new Date();$('#mkts').innerHTML=MK.map(([n,tz,o,c])=>{if(isOpen(tz,o,c,now)){const x=mkAt(tz,now),k=(x.m-o)/(c-o),left=c-x.m;return`<div class="mk on"><i></i><b>${n}</b><span>ouvert · ferme dans ${Math.floor(left/60)} h ${String(left%60).padStart(2,'0')}</span><div class="pb"><u style="width:${k*100}%"></u></div></div>`}
+ let d=new Date(now);for(let i=0;i<1200&&!isOpen(tz,o,c,d);i++)d=new Date(d.getTime()+5*60000);const mn=Math.round((d-now)/60000),j=Math.floor(mn/1440),h=Math.floor(mn%1440/60);
+ return`<div class="mk"><i></i><b>${n}</b><span>fermé · ouvre dans ${j?j+' j ':''}${h} h</span><div class="pb"></div></div>`}).join('')+`<div class="mk on"><i></i><b>CRYPTO</b><span>ouvert 24 h/24 · 7 j/7</span><div class="pb"><u style="width:100%"></u></div></div>`}
+mkts();setInterval(mkts,30000);
 /* LIQUIDATIONS */
 const LIQ=[];
 const liqHTML=(x,mxv)=>`<div class="lq"><span class="sd ${x.long?'dn':'up'}">${x.long?'LONG':'SHORT'}</span><span class="cn">${x.s}</span><span class="br ${x.long?'dn':'up'}"><i style="width:${Math.max(4,Math.sqrt(x.n/mxv)*100)}%;background:currentColor"></i></span><span class="am_">$${x.n>=1e6?fmt(x.n/1e6,2)+' M':fmt(x.n/1e3,0)+' k'}</span></div>`;
@@ -339,7 +370,7 @@ function wsLiq(){const ws=new WebSocket('wss://fstream.binance.com/ws/!forceOrde
  ws.onopen=()=>$('#d_liq').className='dot ok';ws.onclose=()=>{$('#d_liq').className='dot ko';setTimeout(wsLiq,4000)};
  ws.onmessage=m=>{const o=JSON.parse(m.data).o,n=+o.q*+o.ap;if(n<CFG.LIQ_MIN)return;const long=o.S==='SELL';long?liqL+=n:liqS+=n;fire('liq',n>=1e5?1.6:.9);pulse=Math.min(1,pulse+n/2e6);
   LIQ.unshift({long,s:o.s.replace('USDT',''),n,p:+o.ap});if(LIQ.length>80)LIQ.pop();
-  const L5=LIQ.slice(0,5),mxv=Math.max(...L5.map(x=>x.n)),tt0=liqL+liqS;$('#mLiq').innerHTML=`<div class="tot"><span class="big">$${fmt(tt0/1e6,2)} M</span><span>depuis l'ouverture · longs ${Math.round(liqL/tt0*100)} %</span></div>`+L5.map(x=>liqHTML(x,mxv)).join('');$('#liqF').innerHTML=LIQ.map(liqFull).join('');$('#liqtot').textContent=`${fmt((liqL+liqS)/1e6,1)} M$`;
+  const L5=LIQ.slice(0,5),mxv=Math.max(...L5.map(x=>x.n)),tt0=liqL+liqS;$('#mLiq').innerHTML=`<div class="tot"><span class="big glow">$${fmt(tt0/1e6,2)} M</span><span>depuis l'ouverture · longs ${Math.round(liqL/tt0*100)} %</span></div>`+L5.map(x=>liqHTML(x,mxv)).join('');$('#liqF').innerHTML=LIQ.map(liqFull).join('');$('#liqtot').textContent=`${fmt((liqL+liqS)/1e6,1)} M$`;
   const tt=liqL+liqS;$('#lsL').style.width=(liqL/tt*100)+'%';$('#lsS').style.width=(liqS/tt*100)+'%';
   if(n>=500000)toast(`Grosse liquidation : ${long?'LONG':'SHORT'} ${o.s.replace('USDT','')} $${fmt(n,0)}`)}}
 /* BALEINES */
@@ -368,8 +399,8 @@ const KL={'Indice peur & avidité crypto':'Peur & avidité','Liquidations sur 24
 async function ana(){try{Object.assign(A,await fetch('analyses.json?'+Date.now()).then(r=>r.json()))}catch(e){$('#headline').textContent='Analyses indisponibles pour le moment.';return}
  $('#headline').innerHTML=esc(A.resume.headline)+`<small>${esc(A.resume.maj)} · clique sur le noyau pour tout ouvrir</small>`;
  $('#newsL').innerHTML=A.evenements.slice(0,3).map(e=>`<div class="nw"><span class="tag">${esc(e.theme)}</span>${esc(e.titre)}</div>`).join('');
- if(!LIQ.length&&A.indicateurs[1])$('#mLiq').innerHTML=`<div class="tot"><span class="big">${fmt(A.indicateurs[1].valeur,2)} ${esc(A.indicateurs[1].unite)}</span><span>liquidés sur 24 h</span></div><div class="mu" style="font-size:11.5px">Le flux en direct apparaît ici dès qu'une liquidation dépasse 10 000 $.</div>`;
- const ks=[...$('#foot').querySelectorAll('.kpi')];A.indicateurs.slice(0,5).forEach((i,n)=>{if(ks[n])ks[n].innerHTML=`<div class="l">${esc(KL[i.indicateur]||i.indicateur)}</div><div class="n ${i.valeur<0?'dn':''}">${fmt(i.valeur,i.valeur%1?2:0)} <span class="mu" style="font-size:.6em">${esc(i.unite)}</span></div>`});
+ if(!LIQ.length&&A.indicateurs[1])$('#mLiq').innerHTML=`<div class="tot"><span class="big glow">${fmt(A.indicateurs[1].valeur,2)} ${esc(A.indicateurs[1].unite)}</span><span>liquidés sur 24 h</span></div><div class="mu" style="font-size:11.5px">Le flux en direct apparaît ici dès qu'une liquidation dépasse 10 000 $.</div>`;
+ const ks=[...$('#foot').querySelectorAll('.kpi')];A.indicateurs.slice(0,5).forEach((i,n)=>{if(ks[n])ks[n].innerHTML=`<div class="l">${esc(KL[i.indicateur]||i.indicateur)}</div><div class="n glow ${i.valeur<0?'dn':''}">${fmt(i.valeur,i.valeur%1?2:0)} <span class="mu" style="font-size:.6em">${esc(i.unite)}</span></div>`});
  $('#mAg').innerHTML=A.agenda.slice(0,3).map(a=>{const m=/(\d{1,2})\s*déc/.exec(a.date),j=m?Math.ceil((new Date(2026,11,+m[1])-new Date(new Date().toDateString()))/864e5):null;return`<div class="ag"><div class="d">${esc(a.date)}${j!=null?`<s>${j<=0?'AUJOURD\'HUI':'J-'+j}</s>`:''}</div><div class="e">${esc(a.evenement)}</div></div>`}).join('');
  $('#scn').innerHTML=A.scenarios_actifs.map(g=>`<div class="card"><h3 class="cy" style="margin-bottom:6px;font-size:14px">${esc(g.actif)}</h3>`+g.scenarios.map(s=>`<div class="scn"><div><div class="pc">${s.proba} %</div><div class="bar"><i style="width:${s.proba}%"></i></div></div><div><b>${esc(s.nom)}</b><br>${esc(s.description)}<div class="mu" style="margin-top:4px">✔ Confirmé si : ${esc(s.confirme_si)}<br>✘ Invalidé si : ${esc(s.invalide_si)}</div></div></div>`).join('')+'</div>').join('');
  $('#agL').innerHTML=A.agenda.map(a=>`<div class="card ag2" onclick="this.classList.toggle('open')"><span class="cy">${esc(a.date)}</span> &nbsp; <b>${esc(a.evenement)}</b><div class="more"><dl><dt>POURQUOI C'EST IMPORTANT</dt><dd>${esc(a.quoi||a.pourquoi)}</dd><dt class="up">SI C'EST FAVORABLE</dt><dd>${esc(a.si_haut||'—')}</dd><dt class="dn">SI C'EST DÉFAVORABLE</dt><dd>${esc(a.si_bas||'—')}</dd></dl></div></div>`).join('');
@@ -377,7 +408,7 @@ async function ana(){try{Object.assign(A,await fetch('analyses.json?'+Date.now()
  $('#carnet').innerHTML='<tr><th>Prévision</th><th>Proba</th><th>Échéance</th></tr>'+A.carnet.map(c=>`<tr><td>${esc(c.prevision)}</td><td>${c.proba} %</td><td>${esc(c.echeance)}</td></tr>`).join('');
  $('#ind').innerHTML=A.indicateurs.map(i=>`<tr><td>${esc(i.indicateur)}</td><td><b>${fmt(i.valeur,i.valeur%1?2:0)} ${esc(i.unite)}</b></td></tr>`).join('');
  $('#concept').innerHTML=`<h3 class="cy" style="margin-bottom:8px;font-size:14px">CONCEPT DU JOUR : ${esc(A.resume.concept_titre)}</h3><p>${esc(A.resume.concept_texte)}</p><p class="mu" style="margin-top:8px">${esc(A.resume.concept_exemple)}</p>`;
- const th=['Tout',...new Set(A.evenements.map(e=>e.theme))],f=$('#evf');f.innerHTML='';th.forEach(t=>{const b=E('button',t===evf?'on':'',t);b.onclick=()=>{evf=t;ana2()};f.append(b)});ana2();setTimeout(()=>{anchors();fire('news',1);fire('ag',.8)},80)}
+ const th=['Tout',...new Set(A.evenements.map(e=>e.theme))],f=$('#evf');f.innerHTML='';th.forEach(t=>{const b=E('button',t===evf?'on':'',t);b.onclick=()=>{evf=t;ana2()};f.append(b)});ana2();pfStart().then(pfRender);setTimeout(()=>{anchors();fire('news',1);fire('ag',.8)},80)}
 function ana2(){[...$('#evf').children].forEach(b=>b.classList.toggle('on',b.textContent===evf));
  $('#ev').innerHTML=A.evenements.filter(e=>evf==='Tout'||e.theme===evf).map(e=>`<div class="card"><span class="badge b-${e.statut.split(' ')[0]}">${esc(e.statut)}</span><span class="tag">${esc(e.theme)}</span><span class="mu">${esc(e.date)}</span><br><b>${esc(e.titre)}</b><br>${esc(e.explication)}<br><span class="mu">Effet : ${esc(e.impact)}</span>${e.source_url?`<br><a href="${esc(e.source_url)}" target="_blank" rel="noopener" class="cy">${esc(e.source_nom)}</a>`:''}</div>`).join('')}
 /* GLOSSAIRE */
@@ -397,7 +428,7 @@ function openOv(k){document.querySelectorAll('.sec').forEach(s=>s.classList.togg
  if(k==='funding')funding();if(k==='x')xlist()}
 function closeOv(){$('#ov').classList.remove('on')}
 $('#ovx').onclick=closeOv;$('#ovb').onclick=()=>openOv('hub');addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-setInterval(()=>document.documentElement.style.setProperty('--ac',`hsl(${hueOf(mood).toFixed(0)} 90% 66%)`),500);
+
 document.querySelectorAll('#top,.tick,.side .blk,#hud,#hud2,#cta,#foot>div').forEach((e,i)=>{e.setAttribute('data-in','');e.style.animationDelay=(1.2+i*.09)+'s'});setTimeout(anchors,3200);
-resize();requestAnimationFrame(frame);chainLoad();setInterval(tipPoll,20000);wsPrices();wsLiq();wsChain();baseLoad();funding();setInterval(funding,60000);news();setInterval(news,300000);ana();setInterval(ana,600000);
+resize();requestAnimationFrame(frame);chainLoad();setInterval(tipPoll,20000);movers();setInterval(movers,30000);paxgPoll();setInterval(paxgPoll,30000);wsPrices();wsLiq();wsChain();baseLoad();funding();setInterval(funding,60000);news();setInterval(news,300000);ana();setInterval(ana,600000);
 </script></body></html>
