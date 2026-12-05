@@ -126,7 +126,7 @@ dt{color:var(--ac);margin-top:16px;font-weight:500}dd{color:var(--fg);max-width:
 .toast{background:rgba(2,2,3,.92);border-left:2px solid var(--ac);padding:10px 14px;font-size:13.5px;box-shadow:-8px 0 24px -10px var(--ac)}
 .hint{color:var(--mu);font-size:13px;margin-top:8px}
 .chip{color:var(--ac);text-decoration:none;font-size:16px;letter-spacing:.12em;display:inline-block;margin-bottom:16px;border-bottom:1px solid var(--ac);padding-bottom:3px}
-@media(max-height:820px) and (min-width:981px){#left [data-k=cmp]{display:none}.coin canvas{height:30px}}
+@media(max-height:820px) and (min-width:981px){#mLiq .lq:nth-of-type(n+4),#mTop .mv:nth-of-type(3),#mTop .mv:nth-of-type(7){display:none}#pfsp{height:18px}#left [data-k=cmp]{display:none}.coin canvas{height:30px}}
 @media(max-width:980px){body{overflow:auto}#app{height:auto}#stage{grid-template-columns:1fr}#core{order:-1;width:100%;height:auto;max-width:none}.side{padding:14px 20px!important;overflow:visible}.node{display:none}#foot{grid-template-columns:1fr 1fr}#headline{grid-column:1/-1;margin-bottom:12px}}
 </style></head><body>
 <div id="app">
@@ -343,7 +343,7 @@ function fundRender(){if(!$("#mFund"))return;const fm=Math.max(.01,...Object.val
 const STB=/^(USDC|FDUSD|TUSD|BUSD|DAI|USDP|EUR|AEUR|USDE|PAXG|WBTC|WBETH|BFUSD|XUSD|USD1)USDT$/;
 async function movers(){try{const d=await fetch('https://api.binance.com/api/v3/ticker/24hr?type=MINI').then(r=>r.json());
  const L=d.filter(x=>x.symbol.endsWith('USDT')&&!STB.test(x.symbol)&&!/(UP|DOWN|BULL|BEAR)USDT$/.test(x.symbol)&&+x.quoteVolume>15e6).map(x=>({s:x.symbol.replace('USDT',''),p:(+x.lastPrice/+x.openPrice-1)*100})).sort((a,b)=>b.p-a.p);
- const up=L.slice(0,4),dn=L.slice(-4).reverse(),mx=Math.max(1,...[...up,...dn].map(x=>Math.abs(x.p))),row=x=>`<div class="mv ${x.p>=0?'up':'dn'}"><b style="color:var(--fg)">${x.s}</b><span class="br"><i style="width:${Math.abs(x.p)/mx*100}%"></i></span><s>${sg(x.p,1)} %</s></div>`;
+ const up=L.slice(0,3),dn=L.slice(-3).reverse(),mx=Math.max(1,...[...up,...dn].map(x=>Math.abs(x.p))),row=x=>`<div class="mv ${x.p>=0?'up':'dn'}"><b style="color:var(--fg)">${x.s}</b><span class="br"><i style="width:${Math.abs(x.p)/mx*100}%"></i></span><s>${sg(x.p,1)} %</s></div>`;
  $('#mTop').innerHTML=`<div class="mvh">▲ PLUS FORTES HAUSSES</div>${up.map(row).join('')}<div class="mvh">▼ PLUS FORTES BAISSES</div>${dn.map(row).join('')}`;fire('top',.9)}catch(e){$('#mTop').innerHTML='<div class="mu">Binance indisponible pour l\'instant.</div>'}}
 /* PORTEFEUILLE FICTIF EN DIRECT */
 const PFSY={Bitcoin:'BTCUSDT',Ether:'ETHUSDT',Solana:'SOLUSDT',Or:'PAXGUSDT'},PF0={},PFH=[];let PFv={pct:0,val:1000},paxg=null;
@@ -370,7 +370,7 @@ function wsLiq(){const ws=new WebSocket('wss://fstream.binance.com/ws/!forceOrde
  ws.onopen=()=>$('#d_liq').className='dot ok';ws.onclose=()=>{$('#d_liq').className='dot ko';setTimeout(wsLiq,4000)};
  ws.onmessage=m=>{const o=JSON.parse(m.data).o,n=+o.q*+o.ap;if(n<CFG.LIQ_MIN)return;const long=o.S==='SELL';long?liqL+=n:liqS+=n;fire('liq',n>=1e5?1.6:.9);pulse=Math.min(1,pulse+n/2e6);
   LIQ.unshift({long,s:o.s.replace('USDT',''),n,p:+o.ap});if(LIQ.length>80)LIQ.pop();
-  const L5=LIQ.slice(0,5),mxv=Math.max(...L5.map(x=>x.n)),tt0=liqL+liqS;$('#mLiq').innerHTML=`<div class="tot"><span class="big glow">$${fmt(tt0/1e6,2)} M</span><span>depuis l'ouverture · longs ${Math.round(liqL/tt0*100)} %</span></div>`+L5.map(x=>liqHTML(x,mxv)).join('');$('#liqF').innerHTML=LIQ.map(liqFull).join('');$('#liqtot').textContent=`${fmt((liqL+liqS)/1e6,1)} M$`;
+  const L5=LIQ.slice(0,4),mxv=Math.max(...L5.map(x=>x.n)),tt0=liqL+liqS;$('#mLiq').innerHTML=`<div class="tot"><span class="big glow">$${fmt(tt0/1e6,2)} M</span><span>depuis l'ouverture · longs ${Math.round(liqL/tt0*100)} %</span></div>`+L5.map(x=>liqHTML(x,mxv)).join('');$('#liqF').innerHTML=LIQ.map(liqFull).join('');$('#liqtot').textContent=`${fmt((liqL+liqS)/1e6,1)} M$`;
   const tt=liqL+liqS;$('#lsL').style.width=(liqL/tt*100)+'%';$('#lsS').style.width=(liqS/tt*100)+'%';
   if(n>=500000)toast(`Grosse liquidation : ${long?'LONG':'SHORT'} ${o.s.replace('USDT','')} $${fmt(n,0)}`)}}
 /* BALEINES */
@@ -401,7 +401,7 @@ async function ana(){try{Object.assign(A,await fetch('analyses.json?'+Date.now()
  $('#newsL').innerHTML=A.evenements.slice(0,3).map(e=>`<div class="nw"><span class="tag">${esc(e.theme)}</span>${esc(e.titre)}</div>`).join('');
  if(!LIQ.length&&A.indicateurs[1])$('#mLiq').innerHTML=`<div class="tot"><span class="big glow">${fmt(A.indicateurs[1].valeur,2)} ${esc(A.indicateurs[1].unite)}</span><span>liquidés sur 24 h</span></div><div class="mu" style="font-size:11.5px">Le flux en direct apparaît ici dès qu'une liquidation dépasse 10 000 $.</div>`;
  const ks=[...$('#foot').querySelectorAll('.kpi')];A.indicateurs.slice(0,5).forEach((i,n)=>{if(ks[n])ks[n].innerHTML=`<div class="l">${esc(KL[i.indicateur]||i.indicateur)}</div><div class="n glow ${i.valeur<0?'dn':''}">${fmt(i.valeur,i.valeur%1?2:0)} <span class="mu" style="font-size:.6em">${esc(i.unite)}</span></div>`});
- $('#mAg').innerHTML=A.agenda.slice(0,3).map(a=>{const m=/(\d{1,2})\s*déc/.exec(a.date),j=m?Math.ceil((new Date(2026,11,+m[1])-new Date(new Date().toDateString()))/864e5):null;return`<div class="ag"><div class="d">${esc(a.date)}${j!=null?`<s>${j<=0?'AUJOURD\'HUI':'J-'+j}</s>`:''}</div><div class="e">${esc(a.evenement)}</div></div>`}).join('');
+ $('#mAg').innerHTML=A.agenda.slice(0,2).map(a=>{const m=/(\d{1,2})\s*déc/.exec(a.date),j=m?Math.ceil((new Date(2026,11,+m[1])-new Date(new Date().toDateString()))/864e5):null;return`<div class="ag"><div class="d">${esc(a.date)}${j!=null?`<s>${j<=0?'AUJOURD\'HUI':'J-'+j}</s>`:''}</div><div class="e">${esc(a.evenement)}</div></div>`}).join('');
  $('#scn').innerHTML=A.scenarios_actifs.map(g=>`<div class="card"><h3 class="cy" style="margin-bottom:6px;font-size:14px">${esc(g.actif)}</h3>`+g.scenarios.map(s=>`<div class="scn"><div><div class="pc">${s.proba} %</div><div class="bar"><i style="width:${s.proba}%"></i></div></div><div><b>${esc(s.nom)}</b><br>${esc(s.description)}<div class="mu" style="margin-top:4px">✔ Confirmé si : ${esc(s.confirme_si)}<br>✘ Invalidé si : ${esc(s.invalide_si)}</div></div></div>`).join('')+'</div>').join('');
  $('#agL').innerHTML=A.agenda.map(a=>`<div class="card ag2" onclick="this.classList.toggle('open')"><span class="cy">${esc(a.date)}</span> &nbsp; <b>${esc(a.evenement)}</b><div class="more"><dl><dt>POURQUOI C'EST IMPORTANT</dt><dd>${esc(a.quoi||a.pourquoi)}</dd><dt class="up">SI C'EST FAVORABLE</dt><dd>${esc(a.si_haut||'—')}</dd><dt class="dn">SI C'EST DÉFAVORABLE</dt><dd>${esc(a.si_bas||'—')}</dd></dl></div></div>`).join('');
  $('#pf').innerHTML='<tr><th>Actif</th><th>Mise €</th><th>Règle</th></tr>'+A.portefeuille.map(p=>`<tr><td><b>${esc(p.actif)}</b></td><td>${p.montant_initial_eur}</td><td class="mu">${esc(p.regle)}</td></tr>`).join('');
